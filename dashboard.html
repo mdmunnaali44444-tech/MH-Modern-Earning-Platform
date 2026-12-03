@@ -8,8 +8,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
---bg:#030a1b;--panel:#091b39;--blue:#087cff;
---cyan:#12d8ff;--text:#f4f8ff;--muted:#a9bfd9;
+--bg:#050008;--panel:#0a0018;--blue:#a855f7;
+--cyan:#e879f9;--text:#ffffff;--muted:#c4b5fd;
 }
 body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
@@ -19,12 +19,12 @@ button{font-family:inherit;cursor:pointer}
 /* SIDEBAR */
 .sidebar{
 width:235px;flex-shrink:0;
-background:linear-gradient(180deg,#0a214a,#030d25);
-border:1px solid #087bff;border-radius:19px;
-padding:15px 11px;box-shadow:0 0 20px #007bff33;
+.sidebar{width:260px;background:linear-gradient(180deg,#1a0033,#050008);border:1px solid #a855f7;
+border-radius:19px;padding:15px 11px;box-shadow:0 0 20px #a855f733;
+display:flex;flex-direction:column;gap:16px;height:calc(100vh - 24px);position:sticky;top:12px}
 }
 .logo{text-align:center;padding:13px 5px 22px;border-bottom:1px solid #174c88;margin-bottom:14px}
-.logo strong{font-size:39px;color:#27caff;text-shadow:0 0 18px #008cff}
+color:#e879f9;...text-shadow:0 0 18px #a855f7
 .logo p{font-size:10px;letter-spacing:1px;color:#d7eaff;margin-top:4px}
 .nav a{
 display:flex;align-items:center;gap:12px;
@@ -34,8 +34,8 @@ border:1px solid transparent;transition:.2s;
 }
 .nav a span{font-size:19px;width:25px;text-align:center}
 .nav a:hover,.nav a.active{
-background:linear-gradient(100deg,#087bff,#063c9c);
-border-color:#25caff;box-shadow:0 0 13px #087bff66;
+.nav a.active{background:#a855f7;color:#fff;box-shadow:0 0 16px #a855f766}
+.nav a.active .ic{color:#fff}
 }
 .nav a.admin{border-color:#a97820;color:#ffe09a}
 
@@ -52,28 +52,28 @@ border-radius:16px;box-shadow:0 0 15px #006aff22;
 .topbar p{font-size:11px;color:var(--muted);margin-top:5px}
 .actions{display:flex;align-items:center;gap:9px}
 .action{
-background:#0b2b59;border:1px solid #168bff;color:white;
+background:#a855f7;border:1px solid #a855f7;color:white;
 padding:10px 12px;border-radius:10px;
 }
 .avatar{
 width:39px;height:39px;border-radius:50%;
-display:grid;place-items:center;background:linear-gradient(135deg,#00cfff,#0755df);
-font-size:21px;border:2px solid #8beaff;
+display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#e879f9);
+font-size:21px;border:2px solid #e879f9;
 }
 #toggle{display:none}
 
 /* HERO */
-.hero{
+ .hero{
 position:relative;overflow:hidden;
 display:flex;align-items:center;justify-content:space-between;
 gap:12px;min-height:245px;padding:27px 30px;margin-top:14px;
-border:1px solid #168fff;border-radius:19px;
+border:1px solid #a855f7;border-radius:19px;
 background:
-radial-gradient(ellipse at 80% 50%,#087bff66,transparent 40%),
-linear-gradient(110deg,#082b6b,#061631 55%,#073b79);
-box-shadow:0 0 20px #007bff55;
+radial-gradient(ellipse at 80% 50%,#a855f766,transparent 40%),
+linear-gradient(110deg,#1a0033,#7c3aed 55%,#a855f7);
+box-shadow:0 0 20px #a855f755;
 }
-.hero:after{
+ .hero:after{
 content:"";position:absolute;inset:0;pointer-events:none;
 background:repeating-linear-gradient(135deg,transparent 0 45px,#25aaff0b 46px 48px);
 }
@@ -84,8 +84,8 @@ background:repeating-linear-gradient(135deg,transparent 0 45px,#25aaff0b 46px 48
 .hero p{font-size:14px;line-height:1.8;color:#d8eaff}
 .hero-btn{
 display:inline-block;margin-top:17px;padding:11px 19px;
-border-radius:9px;background:linear-gradient(90deg,#087bff,#00baff);
-font-size:13px;font-weight:bold;box-shadow:0 0 15px #008cff66;
+border-radius:9px;background:linear-gradient(90deg,#a855f7,#e879f9);
+font-size:13px;font-weight:bold;box-shadow:0 0 15px #a855f766;
 }
 .hero-art{
 position:relative;z-index:1;min-width:180px;
@@ -94,9 +94,9 @@ display:grid;place-items:center;
 .hero-orb{
 width:165px;height:165px;border-radius:50%;
 display:grid;place-items:center;
-background:radial-gradient(circle at 35% 30%,#73eaff,#087bff 45%,#071b56 75%);
-border:2px solid #55dfff;
-box-shadow:0 0 30px #008cff, inset 0 0 22px #b5f4ff66;
+background:radial-gradient(circle at 35% 30%,#f3e8ff,#a855f7 45%,#7c3aed 75%);
+border:2px solid #e879f9;
+box-shadow:0 0 30px #a855f7, inset 0 0 22px #e879f966;
 font-size:86px;
 }
 .coin{position:absolute;right:0;top:4px;font-size:31px;filter:drop-shadow(0 0 8px gold)}
@@ -106,13 +106,13 @@ font-size:86px;
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
 .stat{
 padding:17px 12px;min-height:130px;border-radius:16px;
-border:1px solid #188bff;
-background:linear-gradient(145deg,#0754c4,#071a45);
-box-shadow:0 0 13px #006aff33;
+border:1px solid #a855f7;
+background:linear-gradient(145deg,#2e1065,#7c3aed);
+box-shadow:0 0 13px #a855f733;
 }
-.stat:nth-child(2){background:linear-gradient(145deg,#008e67,#073c39);border-color:#00e7aa}
-.stat:nth-child(3){background:linear-gradient(145deg,#7628ce,#281052);border-color:#bd76ff}
-.stat:nth-child(4){background:linear-gradient(145deg,#d47a0b,#673009);border-color:#ffc04c}
+.stat:nth-child(2){background:linear-gradient(145deg,#4a044e,#a855f7);border-color:#e879f9}
+.stat:nth-child(3){background:linear-gradient(145deg,#3b0764,#7c3aed);border-color:#c084fc}
+.stat:nth-child(4){background:linear-gradient(145deg,#581c87,#9333ea);border-color:#d8b4fe}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
 .stat-icon{font-size:26px}
 .stat small{font-size:11px;color:#e1edff}
@@ -125,9 +125,9 @@ display:grid;grid-template-columns:1.45fr 1fr;
 gap:13px;margin-top:14px;
 }
 .section{
-padding:17px;background:linear-gradient(145deg,#0a2043,#05132b);
-border:1px solid #116ac3;border-radius:16px;
-box-shadow:0 0 13px #006aff22;min-width:0;
+padding:17px;background:linear-gradient(145deg,#1e1b4b,#4c1d95);
+border:1px solid #a855f7;border-radius:16px;
+box-shadow:0 0 13px #a855f722;min-width:0;
 }
 .section-title{
 display:flex;align-items:center;justify-content:space-between;
@@ -137,8 +137,8 @@ gap:10px;margin-bottom:15px;
 .more{font-size:11px;color:#52caff}
 .task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .task{
-display:flex;align-items:center;gap:10px;padding:13px;
-background:#071a39;border:1px solid #145aa0;border-radius:12px;
+display:flex;align-items:center;gap:10px;padding:12px;
+background:#2e1065;border:1px solid #a855f766;border-radius:12px;
 }
 .task-icon{font-size:25px}
 .task-info{flex:1;min-width:0}
@@ -146,37 +146,36 @@ background:#071a39;border:1px solid #145aa0;border-radius:12px;
 .task-info p{font-size:10px;color:var(--muted)}
 .pending{font-size:10px;color:#ffce65}
 .notice{
-padding:12px;margin-top:12px;border-radius:9px;
-background:#10284a;color:#bcd8f5;font-size:11px;line-height:1.7;
-border-left:3px solid #16baff;
+padding:12px;margin-top:12px;border-radius:12px;
+background:linear-gradient(90deg,#4a044e,#7c3aed);
+border:1px solid #e879f9;color:#fdf4ff;font-size:11px;
 }
-
 /* REFERRAL */
 .referral{
-background:radial-gradient(circle at 90% 30%,#00ba8333,transparent 35%),linear-gradient(120deg,#063c34,#061b30);
-border-color:#00c999;
+background:radial-gradient(circle at 90% 30%,#7c3aed,#2e1065);
+border-color:#e879f9;
 }
-.referral h2{font-size:19px;color:#53ffca;margin-bottom:10px}
-.referral p{font-size:12px;color:#d7fff1;line-height:1.8}
+.referral h2{font-size:19px;color:#fdf4ff}
+.referral p{font-size:12px;color:#e9d5ff;line-height:1.5}
 .referral-icon{font-size:49px;text-align:center;margin:12px}
 .ref-btn{
-display:inline-block;background:#00d99a;color:#032a20;
-padding:11px 17px;border-radius:20px;font-weight:bold;font-size:12px;
+display:inline-block;background:linear-gradient(90deg,#a855f7,#e879f9);color:#fff;
+padding:11px 17px;border-radius:20px;font-weight:800;
 }
 .activity-row{
-display:flex;justify-content:space-between;gap:10px;
-padding:12px 2px;border-bottom:1px solid #18385e;
-font-size:12px;color:#c8dcf4;
+display:flex;justify-content:space-between;align-items:center;
+padding:12px 2px;border-bottom:1px solid #a855f733;
+font-size:12px;color:#e9d5ff;
 }
-.activity-row small{color:#8ca9cb}
+.activity-row small{color:#c4b5fd}
 .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .quick{
-background:#081d3e;border:1px solid #175fa7;
+background:#2e1065;border:1px solid #a855f766;
 padding:14px;border-radius:11px;
 }
-.quick strong{display:block;font-size:12px;margin-top:7px}
-.quick span{font-size:22px}
-.footer{text-align:center;color:#7896b8;font-size:11px;padding:22px}
+.quick strong{display:block;font-size:12px;color:#e9d5ff}
+.quick span{font-size:22px;color:#f0abfc}
+.footer{text-align:center;color:#a78bfa;font-size:11px;padding:14px}
 
 /* MOBILE */
 @media(max-width:900px){
@@ -280,53 +279,29 @@ border-radius:0 17px 17px 0;
 <section class="stats">
  <div class="stat">
   <div class="stat-top"><span class="stat-icon">👥</span><small>MEMBERS</small></div>
-  <strong>—</strong><em>Total Members</em>
+  <strong id="totalMembers">...</strong><em>Total Members</em>
  </div>
  <div class="stat">
   <div class="stat-top"><span class="stat-icon">🟢</span><small>ONLINE</small></div>
-  <strong>—</strong><em>Active Members</em>
+  <strong id="activeMembers">...</strong><em>Active Members</em>
  </div>
  <div class="stat">
   <div class="stat-top"><span class="stat-icon">📋</span><small>TASKS</small></div>
-  <strong>28</strong><em>Total Task Slots</em>
+  <strong id="totalTasks">...</strong><em>Total Task Slots</em>
  </div>
  <div class="stat">
   <div class="stat-top"><span class="stat-icon">💰</span><small>REWARDS</small></div>
-  <strong>—</strong><em>Total Rewards</em>
+  <strong id="totalRewards">...</strong><em>Total Rewards</em>
  </div>
 </section>
 
 <div class="content-grid">
 
  <section class="section">
-  <div class="section-title">
-   <h2>⚡ Available Tasks</h2>
-   <a class="more" href="tasks.html">View All →</a>
-  </div>
-  <div class="task-list">
-   <div class="task"><span class="task-icon">🎬</span><div class="task-info"><h3>Task Slot 01</h3><p>Awaiting verified provider</p></div><span class="pending">Pending</span></div>
-   <div class="task"><span class="task-icon">📝</span><div class="task-info"><h3>Task Slot 02</h3><p>Awaiting verified provider</p></div><span class="pending">Pending</span></div>
-   <div class="task"><span class="task-icon">📱</span><div class="task-info"><h3>Task Slot 03</h3><p>Awaiting verified provider</p></div><span class="pending">Pending</span></div>
-   <div class="task"><span class="task-icon">🎮</span><div class="task-info"><h3>Task Slot 04</h3><p>Awaiting verified provider</p></div><span class="pending">Pending</span></div>
-  </div>
-  <div class="notice">28 task slots are planned. Verified offers and rewards will appear after provider integration.</div>
- </section>
-
- <section class="section referral">
-  <div class="section-title"><h2>🎁 Referral Program</h2><span>👥</span></div>
-  <p>Invite friends to discover the MH platform. Your referral information and rewards will appear after account integration.</p>
-  <div class="referral-icon">🌐</div>
-  <a class="ref-btn" href="referral.html">Explore Referral →</a>
- </section>
-
- <section class="section">
   <div class="section-title"><h2>📊 Recent Activity</h2><a href="transactions.html" class="more">View All →</a></div>
-  <div class="activity-row"><span>👤 Account Activity</span><small>—</small></div>
-  <div class="activity-row"><span>📋 Task Activity</span><small>—</small></div>
-  <div class="activity-row"><span>💰 Reward Activity</span><small>—</small></div>
-  <div class="activity-row"><span>💸 Withdrawal Activity</span><small>—</small></div>
-  <div class="notice">Live account activity will appear after database integration.</div>
- </section>
+  <div class="activity-list" id="activityList">
+<div class="notice">Loading activity...</div>
+</div>
 
  <section class="section">
   <div class="section-title"><h2>🚀 Quick Access</h2></div>
@@ -372,8 +347,7 @@ document.getElementById("language").addEventListener("click",e=>{
  <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
+import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/...
 const firebaseConfig = {
   apiKey: "AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
   authDomain: "mh-modern-earning-platform.firebaseapp.com",
@@ -395,6 +369,46 @@ onAuthStateChanged(auth, async (user) => {
     document.getElementById("adminLink").style.display = "flex";
   }
 });
+  // Balance - Same Everywhere
+const myBal = snap.exists() ? (snap.data().balance || 0) : 0;
+const balEl = document.getElementById('balance');
+if(balEl) balEl.textContent = "$" + Number(myBal).toFixed(2);
+localStorage.setItem('userBalance', myBal);
+document.querySelectorAll('.balance-amount').forEach(el=> el.textContent = "$" + Number(myBal).toFixed(2));
+  try{
+  const usersSnap = await getDocs(collection(db, "users"));
+  const totalEl = document.getElementById("totalMembers");
+  const activeEl = document.getElementById("activeMembers");
+  if(totalEl) totalEl.textContent = usersSnap.size;
+  if(activeEl) activeEl.textContent = usersSnap.size;
+  const tasksSnap = await getDocs(collection(db, "tasks"));
+  const tasksEl = document.getElementById("totalTasks");
+  if(tasksEl) tasksEl.textContent = tasksSnap.size || 28;
+  let sum = 0;
+  tasksSnap.forEach(function(d){ sum += Number(d.data().reward || d.data().amount || 0); });
+  const rewEl = document.getElementById("totalRewards");
+  if(rewEl) rewEl.textContent = "৳" + sum;
+}catch(e){}
+  // Recent Activity - Real
+const activityList = document.getElementById('activityList');
+if(activityList){
+try{
+const snap = await getDocs(collection(db,"transactions"));
+let list = [];
+snap.forEach(d=>{ const a=d.data(); if(a.userId===user.uid) list.push(a); });
+list.sort((a,b)=> (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+list = list.slice(0,5);
+if(list.length===0){
+activityList.innerHTML = '<div class="notice">No activity yet. Complete a task to see activity here.</div>';
+} else {
+activityList.innerHTML = list.map(a=> `<div class="activity-row"><span>${a.type||'Activity'}</span><span><small>$${a.amount||0} - ${a.status||''}</small></span></div>`).join('');
+}
+}catch(e){
+activityList.innerHTML = '<div class="notice">No activity yet.</div>';
+}
+}
+  });
  </script>
+ 
 </body>
 </html>
