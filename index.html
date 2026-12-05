@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>MH Modern Earning Platform</title>
 
 <style>
@@ -15,8 +17,8 @@
 html, body {
     width: 100%;
     height: 100%;
-    background: #050510;
     overflow: hidden;
+    background: #050510;
 }
 
 .welcome {
@@ -26,86 +28,45 @@ html, body {
     height: 100vh;
     height: 100svh;
     overflow: hidden;
-
-    background:
-      radial-gradient(circle at 15% 15%, #06304b 0%, transparent 35%),
-      radial-gradient(circle at 85% 20%, #291044 0%, transparent 35%),
-      linear-gradient(135deg, #050510, #10152b, #080817);
+    background: #050510;
 }
 
-/* Welcome Image */
+/* Full-screen Welcome Image */
 .welcome img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: center;
     display: block;
     z-index: 1;
     pointer-events: none;
 }
 
-/* Site Branding */
-.brand {
-    position: absolute;
-    top: 3%;
-    left: 4%;
-    width: 92%;
-    z-index: 3;
-    text-align: center;
-    color: #ffe18a;
-    font-family: Arial, sans-serif;
-    font-size: clamp(17px, 4.8vw, 27px);
-    font-weight: 900;
-    letter-spacing: 1.3px;
-    line-height: 1.3;
-    text-shadow:
-      0 0 5px #ffbd3d,
-      0 0 13px #ff9d00,
-      0 0 24px #00cfff;
-    pointer-events: none;
-}
-
-.brand::after {
-    content: "";
-    display: block;
-    width: 42%;
-    height: 2px;
-    margin: 8px auto;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      #00d9ff,
-      #ffd45e,
-      #b76cff,
-      transparent
-    );
-    box-shadow: 0 0 10px #00d9ff;
-}
-
-/* Clickable Buttons */
+/* Clickable Areas */
 .click-area {
     position: absolute;
     display: block;
-    z-index: 4;
-    height: 8%;
+    z-index: 5;
+    height: 7%;
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
 /* LOGIN */
 .login {
-    top: 56.5%;
-    left: 20.5%;
-    width: 29%;
+    top: 69%;
+    left: 4%;
+    width: 45%;
 }
 
 /* SIGN UP */
 .signup {
-    top: 56.5%;
-    left: 50.5%;
-    width: 29%;
+    top: 69%;
+    left: 51%;
+    width: 45%;
 }
-
 </style>
 </head>
 
@@ -113,19 +74,22 @@ html, body {
 
 <div class="welcome">
 
-    <img src="a_vibrant_neon_promotional_poster_in_a_modern_glo.png" alt="MH Welcome Banner">
+    <img
+      src="a_vibrant_neon_promotional_poster_in_a_modern_glo.png"
+      alt="MH Modern Earning Platform Welcome"
+    >
 
-    <div class="brand">
-        MH MODERN EARNING PLATFORM
-    </div>
+    <a
+      class="click-area login"
+      href="login.html"
+      aria-label="Login"
+    ></a>
 
-    <a class="click-area login"
-       href="login.html"
-       aria-label="Log In"></a>
-
-    <a class="click-area signup"
-       href="signup.html"
-       aria-label="Sign Up"></a>
+    <a
+      class="click-area signup"
+      href="signup.html"
+      aria-label="Sign Up"
+    ></a>
 
 </div>
 
