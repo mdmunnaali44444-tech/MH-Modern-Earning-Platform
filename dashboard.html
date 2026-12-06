@@ -5,233 +5,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080014">
-<title>MH | Modern Earning Platform</title>
+<title>MH | Welcome Dashboard</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
- --bg:#080014;
- --panel:#150827;
- --purple:#a855f7;
- --pink:#e879f9;
- --text:#fff;
- --muted:#c4b5fd;
+ --bg:#05000d;--panel:#10051f;--purple:#a855f7;
+ --pink:#e879f9;--text:#fff;--muted:#c4b5fd;
+ --border:#a855f7;
 }
-body{
- background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
-}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-.app{display:flex;gap:13px;padding:12px;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+.app{min-height:100vh;display:flex;gap:14px;padding:12px}
 
 /* SIDEBAR */
 .sidebar{
- width:245px;flex-shrink:0;
- background:linear-gradient(180deg,#1a0033,#080014);
- border:1px solid var(--purple);
- border-radius:19px;padding:15px 11px;
+ width:235px;flex-shrink:0;position:sticky;top:12px;
+ height:calc(100vh - 24px);overflow-y:auto;
+ padding:15px 11px;border:1px solid var(--purple);
+ border-radius:18px;background:linear-gradient(180deg,#19002e,#080014);
  box-shadow:0 0 20px #a855f733;
- display:flex;flex-direction:column;gap:16px;
- height:calc(100vh - 24px);
- position:sticky;top:12px;overflow-y:auto;
 }
-.logo{
- text-align:center;padding:13px 5px 22px;
- border-bottom:1px solid #a855f755;
-}
-.logo strong{
- font-size:25px;color:var(--pink);
- text-shadow:0 0 18px var(--purple);
-}
-.logo p{font-size:10px;letter-spacing:1px;color:#d7c8ff;margin-top:5px}
+.logo{text-align:center;padding:12px 5px 22px;border-bottom:1px solid #a855f755}
+.logo strong{font-size:27px;color:#facc15;text-shadow:0 0 15px #facc15}
+.logo p{font-size:10px;color:#e9d5ff;margin-top:5px;letter-spacing:1px}
+.nav{margin-top:16px}
 .nav a{
- display:flex;align-items:center;gap:12px;
- padding:12px 10px;margin:4px 0;
- border-radius:10px;font-size:13px;color:#e9d5ff;
- border:1px solid transparent;transition:.2s;
+ display:flex;align-items:center;gap:12px;padding:12px 10px;
+ margin:4px 0;border-radius:11px;font-size:13px;color:#eee2ff;
+ border:1px solid transparent;
 }
 .nav a span{font-size:19px;width:25px;text-align:center}
 .nav a:hover,.nav a.active{
  background:linear-gradient(90deg,#7c3aed,#a855f7);
- color:white;box-shadow:0 0 16px #a855f766;
+ box-shadow:0 0 15px #a855f766;
 }
-.nav a.admin{border-color:#a97820;color:#ffe09a}
+.nav a.admin{color:#ffe08a;border-color:#b88628}
+.logout-side{color:#fb7185!important}
 
 /* MAIN */
 .main{flex:1;min-width:0}
 .topbar{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;padding:14px 18px;min-height:75px;
- background:var(--panel);border:1px solid var(--purple);
- border-radius:16px;box-shadow:0 0 15px #a855f722;
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ padding:12px 16px;min-height:70px;
+ border:1px solid var(--purple);border-radius:15px;
+ background:#10051f;box-shadow:0 0 15px #a855f722;
 }
-.topleft{display:flex;align-items:center;gap:12px}
+.top-left{display:flex;align-items:center;gap:12px}
 .topbar h2{font-size:20px}
 .topbar p{font-size:11px;color:var(--muted);margin-top:5px}
-.actions{display:flex;align-items:center;gap:9px}
-.action{
- background:#7c3aed;border:1px solid var(--pink);
- color:white;padding:10px 12px;border-radius:10px;
+.actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+ border:1px solid var(--purple);background:#2e1065;
+ padding:9px 12px;border-radius:10px;font-size:17px;
 }
 .avatar{
- width:39px;height:39px;border-radius:50%;
- display:grid;place-items:center;
- background:linear-gradient(135deg,#a855f7,#e879f9);
- font-size:21px;border:2px solid var(--pink);
+ width:42px;height:42px;border-radius:50%;object-fit:cover;
+ border:2px solid var(--pink);background:#2e1065;
 }
-#toggle{display:none}
+#menuToggle{display:none}
 
 /* HERO */
 .hero{
- position:relative;overflow:hidden;
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;min-height:205px;padding:25px 28px;margin-top:14px;
+ margin-top:14px;padding:20px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;overflow:hidden;
  border:1px solid var(--pink);border-radius:19px;
- background:
- radial-gradient(ellipse at 80% 50%,#a855f766,transparent 40%),
- linear-gradient(110deg,#1a0033,#7c3aed 55%,#a855f7);
- box-shadow:0 0 20px #a855f755;
+ background:radial-gradient(circle at 90% 20%,#7c3aed88,transparent 40%),
+ linear-gradient(120deg,#18002e,#30065c,#12001e);
+ box-shadow:0 0 20px #a855f744;
 }
-.hero-content{position:relative;z-index:1;max-width:590px}
-.welcome{font-size:11px;color:#f0abfc;letter-spacing:2px;margin-bottom:9px}
-.hero h1{font-size:clamp(27px,4vw,40px);margin-bottom:10px}
-.hero h1 span{color:#f0abfc;text-shadow:0 0 17px #e879f9}
-.hero p{font-size:13px;line-height:1.8;color:#f3e8ff}
-.hero-btn{
- display:inline-block;margin-top:15px;padding:11px 19px;
- border-radius:9px;background:linear-gradient(90deg,#a855f7,#e879f9);
- font-size:13px;font-weight:bold;
+.hero-left{display:flex;align-items:center;gap:16px;min-width:0}
+.profile-wrap{position:relative;flex-shrink:0}
+.hero-photo{
+ width:105px;height:105px;border-radius:50%;object-fit:cover;
+ border:3px solid var(--pink);box-shadow:0 0 18px #d946ef;
+ background:#2e1065;
 }
-.hero-art{position:relative;z-index:1;min-width:130px;display:grid;place-items:center}
-.hero-orb{
- width:130px;height:130px;border-radius:50%;
- display:grid;place-items:center;
- background:radial-gradient(circle at 35% 30%,#f3e8ff,#a855f7 45%,#7c3aed 75%);
- border:2px solid var(--pink);
- box-shadow:0 0 30px #a855f7;font-size:68px;
+.camera{
+ position:absolute;right:-3px;bottom:0;width:35px;height:35px;
+ display:grid;place-items:center;border-radius:50%;
+ background:#7c3aed;border:2px solid var(--pink);
 }
+.hero h1{font-size:clamp(20px,3vw,32px);overflow-wrap:anywhere}
+.hero h1 span{color:#e879f9}
+.status{
+ display:inline-block;margin-top:10px;padding:8px 13px;
+ border-radius:25px;font-size:12px;font-weight:bold;
+ background:#450a0a;border:1px solid #ef4444;color:#fecaca;
+}
+.status.active{background:#064e3b;border-color:#22c55e;color:#bbf7d0}
+.hero-sub{font-size:12px;color:#e9d5ff;margin-top:10px}
+.site-brand{text-align:right;color:#facc15;font-weight:bold;font-size:13px}
 
-/* PERSONAL BALANCE */
-.money-grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px;margin-top:14px;
-}
+/* MONEY */
+.money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
 .money-card{
- padding:19px;border-radius:16px;
- border:1px solid var(--pink);
+ padding:18px;border:1px solid var(--pink);border-radius:16px;
  background:linear-gradient(135deg,#3b0764,#7c3aed);
- box-shadow:0 0 15px #a855f733;
- min-width:0;
+ box-shadow:0 0 15px #a855f733;min-width:0;
 }
-.money-card.earning{
- background:linear-gradient(135deg,#4a044e,#9333ea);
-}
-.money-card small{font-size:11px;color:#f3e8ff}
+.money-card.earning{background:linear-gradient(135deg,#4a044e,#6b21a8)}
+.money-card small{font-size:12px;color:#f3e8ff}
 .money-card strong{
- display:block;font-size:clamp(22px,4vw,30px);
- margin-top:12px;overflow-wrap:anywhere;
+ display:block;margin-top:10px;font-size:clamp(21px,3vw,30px);
+ color:#facc15;overflow-wrap:anywhere;
 }
-.money-card p{font-size:10px;color:#e9d5ff;margin-top:7px}
 
 /* STATS */
-.stats{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;margin-top:14px;
-}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .stat{
- padding:16px 12px;min-height:115px;border-radius:16px;
- border:1px solid var(--purple);
- background:linear-gradient(145deg,#2e1065,#7c3aed);
- box-shadow:0 0 13px #a855f733;min-width:0;
+ min-width:0;padding:14px 12px;border:1px solid var(--purple);
+ border-radius:15px;background:linear-gradient(145deg,#241047,#4c1d95);
+ box-shadow:0 0 12px #a855f722;
 }
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{font-size:24px}
-.stat small{font-size:10px;color:#f3e8ff}
-.stat strong{display:block;font-size:23px;margin-top:13px;overflow-wrap:anywhere}
-.stat em{font-size:10px;font-style:normal;color:#e9d5ff}
+.stat-icon{font-size:23px}
+.stat small{display:block;color:#e9d5ff;font-size:11px;margin-top:7px}
+.stat strong{display:block;font-size:23px;margin-top:8px;overflow-wrap:anywhere}
 
-/* CONTENT */
-.content-grid{
- display:grid;grid-template-columns:1.4fr 1fr;
- gap:13px;margin-top:14px;
-}
+/* TASK SUMMARY */
 .section{
- padding:17px;background:linear-gradient(145deg,#1e1b4b,#4c1d95);
- border:1px solid var(--purple);border-radius:16px;
- box-shadow:0 0 13px #a855f722;min-width:0;
+ margin-top:14px;padding:16px;border:1px solid var(--purple);
+ border-radius:17px;background:linear-gradient(145deg,#160727,#32105b);
+ box-shadow:0 0 14px #a855f722;
 }
-.section-title{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;margin-bottom:15px;
-}
-.section-title h2{font-size:16px}
-.more{font-size:11px;color:#f0abfc}
-.activity-row{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;padding:12px 2px;
- border-bottom:1px solid #a855f733;
- font-size:12px;color:#e9d5ff;
-}
-.activity-row small{display:block;color:#c4b5fd;margin-top:4px}
-.activity-amount{font-weight:bold;text-align:right;white-space:nowrap}
-.notice{
- padding:12px;margin-top:8px;border-radius:12px;
- background:#2e1065;border:1px solid #a855f7;
- color:#f3e8ff;font-size:11px;line-height:1.6;
-}
-.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.quick{
- display:block;background:#2e1065;border:1px solid #a855f766;
- padding:14px;border-radius:11px;
-}
-.quick strong{display:block;font-size:12px;color:#e9d5ff;margin-top:5px}
-.quick span{font-size:22px;color:#f0abfc}
+.section-title{text-align:center;margin-bottom:14px}
+.section-title h2{font-size:17px;color:#f0abfc}
+.task-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.task-item{text-align:center;padding:12px 5px;border-right:1px solid #a855f766}
+.task-item:last-child{border:0}
+.task-item span{font-size:23px}
+.task-item small{display:block;font-size:11px;color:#e9d5ff;margin-top:6px}
+.task-item strong{display:block;font-size:23px;color:#facc15;margin-top:7px}
+
+/* REFERRAL */
 .referral{
  margin-top:14px;padding:18px;border:1px solid var(--pink);
- border-radius:16px;background:radial-gradient(circle at 90% 30%,#7c3aed,#2e1065);
+ border-radius:17px;background:radial-gradient(circle at 90% 20%,#7c3aed,#24003f);
 }
-.referral h2{font-size:18px;color:#fdf4ff}
-.referral p{font-size:12px;color:#e9d5ff;margin-top:7px}
+.referral h2{font-size:18px;color:#facc15}
+.referral p{font-size:12px;color:#f3e8ff;margin-top:7px}
+.generation{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.generation span{
+ flex:1;text-align:center;padding:10px 5px;border-radius:10px;
+ background:#17052d;border:1px solid #a855f7;font-size:12px;
+}
+.generation b{color:#facc15}
 .ref-btn{
- display:inline-block;margin-top:13px;
- background:linear-gradient(90deg,#a855f7,#e879f9);
- color:#fff;padding:10px 17px;border-radius:20px;font-weight:bold;
+ display:inline-block;margin-top:13px;padding:10px 17px;
+ border-radius:20px;background:linear-gradient(90deg,#9333ea,#d946ef);
+ font-weight:bold;font-size:12px;
 }
-.footer{text-align:center;color:#a78bfa;font-size:11px;padding:16px}
 
-/* MOBILE */
+/* MORE MENU */
+.more-panel{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:#000b;align-items:flex-end;justify-content:center;
+}
+.more-panel.open{display:flex}
+.more-box{
+ width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
+ padding:18px;border:1px solid var(--pink);
+ border-radius:22px 22px 0 0;
+ background:linear-gradient(180deg,#21063c,#080014);
+ box-shadow:0 0 30px #a855f766;
+}
+.more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.more-head h2{color:#f0abfc}
+.close-more{background:#3b0764;border:1px solid var(--purple);padding:8px 12px;border-radius:9px}
+.more-profile{
+ display:flex;align-items:center;gap:12px;padding:13px;
+ border:1px solid var(--purple);border-radius:13px;margin-bottom:13px;
+}
+.more-profile img{width:55px;height:55px;object-fit:cover;border-radius:50%;border:2px solid var(--pink)}
+.more-profile small{display:block;color:#c4b5fd;margin-top:5px}
+.more-links{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.more-links a,.more-links button{
+ display:flex;align-items:center;gap:9px;text-align:left;
+ padding:13px 10px;border:1px solid #a855f766;border-radius:11px;
+ background:#1c0933;font-size:12px;
+}
+.more-links a span{font-size:19px}
+.more-links .admin{color:#facc15}
+.more-links .logout{color:#fb7185}
+
+/* BOTTOM NAV */
+.bottom-nav{display:none}
+.footer{text-align:center;padding:18px 5px;color:#c4b5fd;font-size:11px}
+
+/* RESPONSIVE */
 @media(max-width:900px){
  .sidebar{
-  position:fixed;z-index:20;top:0;bottom:0;left:-270px;
-  width:255px;height:100vh;overflow-y:auto;
-  transition:left .25s;border-radius:0 17px 17px 0;
+  position:fixed;z-index:60;top:0;bottom:0;left:-270px;
+  width:255px;height:100vh;border-radius:0 17px 17px 0;
+  transition:left .25s;
  }
  .sidebar.open{left:0}
- #toggle{display:block}
- .content-grid{grid-template-columns:1fr}
+ #menuToggle{display:block}
 }
 @media(max-width:600px){
- .app{padding:6px;gap:0}
- .topbar{min-height:65px;padding:10px}
+ .app{padding:6px;display:block}
+ .topbar{padding:9px 10px;min-height:60px}
  .topbar h2{font-size:15px}
  .topbar p{font-size:10px}
  .actions{gap:5px}
- .action{padding:8px}
- .hero{min-height:165px;padding:17px 13px}
- .hero h1{font-size:24px}
- .hero p{font-size:10px}
- .welcome{font-size:9px}
- .hero-art{min-width:80px}
- .hero-orb{width:83px;height:83px;font-size:43px}
+ .icon-btn{padding:7px 9px}
+ .avatar{width:35px;height:35px}
+ .hero{padding:14px 11px;min-height:145px}
+ .hero-left{gap:10px}
+ .hero-photo{width:78px;height:78px}
+ .hero h1{font-size:19px}
+ .hero-sub{font-size:10px}
+ .status{font-size:10px;padding:7px 9px}
+ .camera{width:28px;height:28px;font-size:13px}
+ .site-brand{display:none}
  .money-grid{gap:8px}
  .money-card{padding:13px 10px}
- .money-card strong{font-size:20px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .stat{min-height:105px;padding:11px 9px}
- .stat strong{font-size:20px;margin-top:9px}
- .section{padding:13px}
- .quick{padding:12px}
+ .money-card small{font-size:10px}
+ .money-card strong{font-size:19px}
+ .stats{gap:7px}
+ .stat{padding:10px 7px}
+ .stat strong{font-size:19px}
+ .stat small{font-size:10px}
+ .task-summary{gap:0}
+ .task-item{padding:10px 3px}
+ .task-item small{font-size:9px}
+ .task-item strong{font-size:20px}
+ .section{padding:12px}
+ .referral{padding:14px}
+ .bottom-nav{
+  display:flex;position:fixed;z-index:40;bottom:7px;left:6px;right:6px;
+  justify-content:space-around;align-items:center;gap:2px;
+  padding:7px 3px calc(7px + env(safe-area-inset-bottom));
+  border:1px solid var(--pink);border-radius:19px;
+  background:#10051fee;backdrop-filter:blur(15px);
+  box-shadow:0 0 20px #a855f766;
+ }
+ .bottom-nav a,.bottom-nav button{
+  flex:1;min-width:0;border:0;background:none;text-align:center;
+  font-size:9px;color:#eee2ff;padding:5px 1px;
+ }
+ .bottom-nav span{display:block;font-size:19px;margin-bottom:4px}
+ .bottom-nav .selected{color:#f0abfc;text-shadow:0 0 10px #e879f9}
+ .main{padding-bottom:95px}
+ .footer{padding-bottom:20px}
 }
 </style>
 </head>
@@ -239,16 +257,15 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div class="app">
 
+<!-- DESKTOP SIDEBAR -->
 <aside class="sidebar" id="sidebar">
  <div class="logo">
   <strong>👑 MH</strong>
   <p>MODERN EARNING PLATFORM</p>
  </div>
-
  <nav class="nav">
   <a class="active" href="dashboard.html"><span>🏠</span>Dashboard</a>
   <a href="tasks.html"><span>📋</span>Tasks</a>
-  <a href="my-tasks.html"><span>📝</span>My Tasks</a>
   <a href="balance.html"><span>👛</span>Balance</a>
   <a href="withdraw.html"><span>💸</span>Withdraw</a>
   <a href="transactions.html"><span>🔄</span>Transactions</a>
@@ -256,134 +273,214 @@ button{font-family:inherit;cursor:pointer}
   <a href="notifications.html"><span>🔔</span>Notifications</a>
   <a href="profile.html"><span>👤</span>Profile</a>
   <a href="security.html"><span>🛡️</span>Security</a>
-  <a href="support.html"><span>🎧</span>Help & Support</a>
+  <a href="support.html"><span>🎧</span>Support</a>
   <a href="terms.html"><span>📄</span>Terms & Conditions</a>
   <a href="privacy.html"><span>🔐</span>Privacy Policy</a>
-  <a class="admin" id="adminLink" href="admin.html" style="display:none">
+  <a href="contact.html"><span>✉️</span>Contact Us</a>
+  <a class="admin" id="sideAdmin" href="admin.html" hidden>
    <span>⚙️</span>Admin Panel
   </a>
+  <a class="logout-side" href="#" id="sideLogout"><span>🚪</span>Logout</a>
  </nav>
 </aside>
 
 <main class="main">
 
 <header class="topbar">
- <div class="topleft">
-  <button class="action" id="toggle" aria-label="Open menu">☰</button>
+ <div class="top-left">
+  <button class="icon-btn" id="menuToggle" aria-label="Open menu">☰</button>
   <div>
-   <h2>Member Dashboard</h2>
-   <p id="memberName">Welcome to your MH account</p>
+   <h2>Welcome Dashboard</h2>
+   <p id="headerName">Welcome to MH</p>
   </div>
  </div>
  <div class="actions">
-  <a class="action" href="notifications.html">🔔</a>
-  <button class="action" id="language">বাংলা</button>
-  <a href="profile.html" class="avatar">👤</a>
+  <a class="icon-btn" href="notifications.html">🔔</a>
+  <a href="profile.html"><img class="avatar" id="headerPhoto" alt="Profile photo" src=""></a>
  </div>
 </header>
 
+<!-- MEMBER PROFILE -->
 <section class="hero">
- <div class="hero-content">
-  <div class="welcome">WELCOME TO YOUR DIGITAL WORLD</div>
-  <h1>Welcome to <span>MH</span></h1>
-  <p>Modern Earning Platform<br>
-  Discover opportunities, manage your tasks and track your account.</p>
-  <a class="hero-btn" href="tasks.html">Explore Tasks →</a>
+ <div class="hero-left">
+  <div class="profile-wrap">
+   <img class="hero-photo" id="heroPhoto" alt="Member profile" src="">
+   <div class="camera">📷</div>
+  </div>
+  <div>
+   <h1 id="welcomeName">Welcome, Member</h1>
+   <div class="status" id="accountStatus">Checking account...</div>
+   <p class="hero-sub">Grow More • Earn More • With MH</p>
+  </div>
  </div>
- <div class="hero-art">
-  <div class="hero-orb">👑</div>
- </div>
+ <div class="site-brand">👑 MH<br>Modern Earning Platform</div>
 </section>
 
-<!-- MEMBER MONEY -->
+<!-- MEMBER BALANCE -->
 <section class="money-grid">
  <div class="money-card">
   <small>👛 YOUR BALANCE</small>
   <strong id="balance">Loading...</strong>
-  <p>Your current account balance</p>
  </div>
  <div class="money-card earning">
-  <small>📈 TOTAL EARNING</small>
+  <small>🏆 TOTAL EARNING</small>
   <strong id="totalEarning">Loading...</strong>
-  <p>Your lifetime earning from MH</p>
  </div>
 </section>
 
-<!-- PUBLIC SITE STATISTICS -->
+<!-- SITE STATISTICS -->
 <section class="stats">
  <div class="stat">
-  <div class="stat-top"><span class="stat-icon">👥</span><small>MEMBERS</small></div>
-  <strong id="totalMembers">...</strong><em>Total Members</em>
+  <span class="stat-icon">👥</span>
+  <small>Total Members</small>
+  <strong id="totalMembers">...</strong>
  </div>
  <div class="stat">
-  <div class="stat-top"><span class="stat-icon">🟢</span><small>ONLINE</small></div>
-  <strong id="activeMembers">...</strong><em>Active Members</em>
+  <span class="stat-icon">🟢</span>
+  <small>Active Members</small>
+  <strong id="activeMembers">...</strong>
  </div>
  <div class="stat">
-  <div class="stat-top"><span class="stat-icon">💰</span><small>SITE EARNING</small></div>
-  <strong id="totalSiteEarning">...</strong><em>Total Site Earning</em>
+  <span class="stat-icon">📋</span>
+  <small>Available Tasks</small>
+  <strong id="availableTasks">...</strong>
  </div>
  <div class="stat">
-  <div class="stat-top"><span class="stat-icon">📋</span><small>TASKS</small></div>
-  <strong id="totalTasks">...</strong><em>Available Tasks</em>
+  <span class="stat-icon">💰</span>
+  <small>Total Site Earning</small>
+  <strong id="totalSiteEarning">...</strong>
+ </div>
+ <div class="stat">
+  <span class="stat-icon">👨‍👩‍👧</span>
+  <small>Total Referrals</small>
+  <strong id="totalReferrals">...</strong>
+ </div>
+ <div class="stat">
+  <span class="stat-icon">📈</span>
+  <small>Your Referrals</small>
+  <strong id="myReferrals">...</strong>
  </div>
 </section>
 
-<div class="content-grid">
-
- <section class="section">
-  <div class="section-title">
-   <h2>📊 Recent Activity</h2>
-   <a href="transactions.html" class="more">View All →</a>
+<!-- TASK SUMMARY -->
+<section class="section">
+ <div class="section-title">
+  <h2>👑 Your Tasks Summary</h2>
+ </div>
+ <div class="task-summary">
+  <div class="task-item">
+   <span>✅</span>
+   <small>Total Completed</small>
+   <strong id="tasksCompleted">0</strong>
   </div>
-  <div id="activityList">
-   <div class="notice">Loading activity...</div>
+  <div class="task-item">
+   <span>📅</span>
+   <small>Today's Tasks</small>
+   <strong id="tasksToday">0</strong>
   </div>
- </section>
-
- <section class="section">
-  <div class="section-title"><h2>🚀 Quick Access</h2></div>
-  <div class="quick-grid">
-   <a class="quick" href="balance.html"><span>👛</span><strong>My Balance</strong></a>
-   <a class="quick" href="withdraw.html"><span>💸</span><strong>Withdraw</strong></a>
-   <a class="quick" href="my-tasks.html"><span>📝</span><strong>My Tasks</strong></a>
-   <a class="quick" href="support.html"><span>🎧</span><strong>Support</strong></a>
+  <div class="task-item">
+   <span>🗓️</span>
+   <small>Yesterday's Tasks</small>
+   <strong id="tasksYesterday">0</strong>
   </div>
- </section>
+ </div>
+ <div class="task-summary" style="margin-top:10px">
+  <div class="task-item">
+   <span>💵</span>
+   <small>Today's Task Income</small>
+   <strong id="incomeToday">৳0</strong>
+  </div>
+  <div class="task-item">
+   <span>💰</span>
+   <small>Yesterday's Income</small>
+   <strong id="incomeYesterday">৳0</strong>
+  </div>
+  <div class="task-item">
+   <span>🏆</span>
+   <small>Lifetime Earning</small>
+   <strong id="summaryLifetime">৳0</strong>
+  </div>
+ </div>
+</section>
 
-</div>
-
+<!-- REFERRAL BONUS -->
 <section class="referral">
- <h2>👥 Grow Together with MH</h2>
- <p>Invite friends and earn referral rewards according to the referral program.</p>
- <a href="referral.html" class="ref-btn">Invite Friends →</a>
+ <h2>🎁 Referral Bonus</h2>
+ <p>Invite your friends and earn according to the MH referral program.</p>
+ <div class="generation">
+  <span>1st Gen: <b>৳10</b></span>
+  <span>2nd Gen: <b>৳5</b></span>
+  <span>3rd Gen: <b>৳2</b></span>
+ </div>
+ <a class="ref-btn" href="referral.html">Invite Friends →</a>
 </section>
 
 <footer class="footer">
- © 2026 MH — Modern Earning Platform<br>
- Secure • Modern • Transparent
+ © 2026 MH Modern Earning Platform | All Rights Reserved ❤️
 </footer>
-
 </main>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+ <a class="selected" href="dashboard.html"><span>🏠</span>Dashboard</a>
+ <a href="tasks.html"><span>📋</span>Tasks</a>
+ <a href="balance.html"><span>👛</span>Balance</a>
+ <a href="referral.html"><span>👥</span>Referral</a>
+ <a href="notifications.html"><span>🔔</span>Notifications</a>
+ <a href="profile.html"><span>👤</span>Profile</a>
+ <button id="moreButton"><span>•••</span>More</button>
+</nav>
+
+<!-- MORE MENU -->
+<div class="more-panel" id="morePanel">
+ <div class="more-box">
+  <div class="more-head">
+   <h2>More Options</h2>
+   <button class="close-more" id="closeMore">✕</button>
+  </div>
+  <div class="more-profile">
+   <img id="morePhoto" alt="Profile photo" src="">
+   <div>
+    <strong id="moreName">Member</strong>
+    <small id="moreStatus">MH Member</small>
+   </div>
+  </div>
+  <div class="more-links">
+   <a href="profile.html"><span>👤</span>Profile</a>
+   <a href="security.html"><span>🛡️</span>Security</a>
+   <a href="transactions.html"><span>🔄</span>Transactions</a>
+   <a href="referral.html"><span>👥</span>Referral</a>
+   <a href="notifications.html"><span>🔔</span>Notifications</a>
+   <a href="support.html"><span>🎧</span>Support</a>
+   <a href="terms.html"><span>📄</span>Terms & Conditions</a>
+   <a href="privacy.html"><span>🔐</span>Privacy Policy</a>
+   <a href="contact.html"><span>✉️</span>Contact Us</a>
+   <a class="admin" id="moreAdmin" href="admin.html" hidden><span>⚙️</span>Admin Panel</a>
+   <button class="logout" id="moreLogout"><span>🚪</span>Logout</button>
+  </div>
+ </div>
 </div>
 
 <script>
 const sidebar=document.getElementById("sidebar");
+const morePanel=document.getElementById("morePanel");
 
-document.getElementById("toggle").addEventListener("click",()=>{
+document.getElementById("menuToggle").addEventListener("click",()=>{
  sidebar.classList.toggle("open");
 });
-
-document.querySelector(".main").addEventListener("click",e=>{
- if(innerWidth<=900 && sidebar.classList.contains("open") &&
- !e.target.closest("#toggle")){
-  sidebar.classList.remove("open");
- }
+document.getElementById("moreButton").addEventListener("click",()=>{
+ morePanel.classList.add("open");
 });
-
+document.getElementById("closeMore").addEventListener("click",()=>{
+ morePanel.classList.remove("open");
+});
+morePanel.addEventListener("click",e=>{
+ if(e.target===morePanel)morePanel.classList.remove("open");
+});
 document.addEventListener("click",e=>{
- if(innerWidth<=900 && sidebar.classList.contains("open") &&
- !e.target.closest("#sidebar") && !e.target.closest("#toggle")){
+ if(window.innerWidth<=900 && sidebar.classList.contains("open")
+ && !e.target.closest("#sidebar") && !e.target.closest("#menuToggle")){
   sidebar.classList.remove("open");
  }
 });
@@ -392,220 +489,225 @@ document.addEventListener("click",e=>{
 <script type="module">
 import {initializeApp}
  from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {getAuth,onAuthStateChanged}
+import {getAuth,onAuthStateChanged,signOut}
  from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {getFirestore,doc,getDoc,collection,
-
 import {
-  initializeApp
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
-  getAuth,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  collection,
-  query,
-  where,
-  orderBy,
-  limit,
-  getDocs
+ getFirestore,doc,getDoc,collection,query,where,getDocs
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
-  authDomain: "mh-modern-earning-platform.firebaseapp.com",
-  projectId: "mh-modern-earning-platform",
-  storageBucket: "mh-modern-earning-platform.firebasestorage.app",
-  messagingSenderId: "743565295091",
-  appId: "1:743565295091:web:fdaf5dc868a38e24a6a686",
-  measurementId: "G-WZMYQ9M3W4"
+const firebaseConfig={
+ apiKey:"AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
+ authDomain:"mh-modern-earning-platform.firebaseapp.com",
+ projectId:"mh-modern-earning-platform",
+ storageBucket:"mh-modern-earning-platform.firebasestorage.app",
+ messagingSenderId:"743565295091",
+ appId:"1:743565295091:web:fdaf5dc868a38e24a6a686",
+ measurementId:"G-WZMYQ9M3W4"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const $=id=>document.getElementById(id);
 
-const $ = id => document.getElementById(id);
-
-const money = value => {
-  const n = Number(value);
-  return "৳" + (Number.isFinite(n) ? n : 0).toLocaleString("en-BD", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  });
+const money=value=>{
+ const n=Number(value);
+ return "৳"+(Number.isFinite(n)?n:0).toLocaleString("en-BD",{
+  minimumFractionDigits:2,maximumFractionDigits:2
+ });
 };
-
-const number = value => {
-  const n = Number(value);
-  return Number.isFinite(n) ? n.toLocaleString("en-BD") : "0";
+const number=value=>{
+ const n=Number(value);
+ return Number.isFinite(n)?n.toLocaleString("en-BD"):"0";
 };
-
-const showError = (id, message) => {
-  const el = $(id);
-  if (el) el.textContent = message;
+const set=(id,value)=>{
+ if($(id))$(id).textContent=value;
 };
+const photoFallback="data:image/svg+xml,"+encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#35105e"/><circle cx="50" cy="36" r="20" fill="#c4b5fd"/><path d="M12 100c2-27 17-39 38-39s36 12 38 39" fill="#c4b5fd"/></svg>'
+);
 
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[char]));
+function getDate(value){
+ if(!value)return null;
+ const d=value.toDate?value.toDate():new Date(value);
+ return Number.isNaN(d.getTime())?null:d;
 }
-
-function formatDate(timestamp) {
-  if (!timestamp) return "";
-  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleString("en-BD", {
-    day: "numeric",
-    month: "short",
-    hour: "numeric",
-    minute: "2-digit"
-  });
+function sameDay(a,b){
+ return a.getFullYear()===b.getFullYear() &&
+ a.getMonth()===b.getMonth() &&
+ a.getDate()===b.getDate();
 }
-
-onAuthStateChanged(auth, async user => {
-  if (!user) {
-    window.location.replace("login.html");
-    return;
-  }
-
-  try {
-    // Read signed-in member account
-    const userRef = doc(db, "users", user.uid);
-    const userSnap = await getDoc(userRef);
-
-    if (!userSnap.exists()) {
-      showError("balance", "Account not found");
-      showError("totalEarning", "Account not found");
-      showError("activityList", "Your account information was not found.");
-      return;
-    }
-
-    const userData = userSnap.data();
-
-    $("memberName").textContent =
-      "Welcome, " + (
-        userData.name ||
-        userData.fullName ||
-        userData.displayName ||
-        "Member"
-      );
-
-    // Personal balance and lifetime earning
-    $("balance").textContent = money(userData.balance ?? 0);
-
-    $("totalEarning").textContent = money(
-      userData.totalEarning ?? userData.totalEarned ?? 0
-    );
-
-    // Admin link
-    const adminLink = $("adminLink");
-    if (
-      adminLink &&
-      String(userData.role || "").toLowerCase() === "admin"
-    ) {
-      adminLink.style.display = "flex";
-    }
-
-    // Public dashboard statistics
-    try {
-      const statsSnap = await getDoc(
-        doc(db, "publicStats", "dashboard")
-      );
-
-      if (!statsSnap.exists()) {
-        throw new Error("Dashboard statistics not found");
-      }
-
-      const stats = statsSnap.data();
-
-      showError(
-        "totalMembers",
-        number(stats.totalMembers)
-      );
-
-      showError(
-        "activeMembers",
-        number(stats.activeMembers)
-      );
-
-      showError(
-        "totalSiteEarning",
-        money(stats.totalSiteEarning)
-      );
-
-      if ($("totalReferral")) {
-        showError(
-          "totalReferral",
-          number(stats.totalReferral)
-        );
-      }
-
-    } catch (error) {
-      console.error("Statistics error:", error);
-      showError("totalMembers", "Unavailable");
-      showError("activeMembers", "Unavailable");
-      showError("totalSiteEarning", "Unavailable");
-      showError("totalReferral", "Unavailable");
-    }
-
-    // Recent transactions belonging to signed-in member only
-    const activityList = $("activityList");
-
-    try {
-      const activityQuery = query(
-        collection(db, "transactions"),
-        where("userId", "==", user.uid),
-        orderBy("createdAt", "desc"),
-        limit(5)
-      );
-
-      const activitySnap = await getDocs(activityQuery);
-
-      if (activitySnap.empty) {
-        activityList.innerHTML =
-          '<div class="notice">No activity yet. Complete an approved task to see activity here.</div>';
-      } else {
-        activityList.innerHTML = activitySnap.docs.map(item => {
-          const a = item.data();
-          const title = safeText(a.type || "Account activity");
-          const status = safeText(a.status || "");
-          const amount = money(a.amount ?? 0);
-          const date = formatDate(a.createdAt);
-
-          return `
-            <div class="activity-row">
-              <div>
-                <strong>${title}</strong>
-                <small>${status}${date ? " • " + safeText(date) : ""}</small>
-              </div>
-              <div class="activity-amount">${amount}</div>
-            </div>`;
-        }).join("");
-      }
-
-    } catch (error) {
-      console.error("Activity loading error:", error);
-      activityList.innerHTML =
-        '<div class="notice">Activity could not be loaded. Check Firestore permissions and the transactions query index.</div>';
-    }
-
-  } catch (error) {
-    console.error("Dashboard loading error:", error);
-    showError("balance", "Could not load");
-    showError("totalEarning", "Could not load");
-    showError("activityList", "Dashboard data could not be loaded. Please refresh or contact support.");
-  }
+function taskTransaction(data){
+ const text=[
+  data.type,data.category,data.source,data.description
+ ].join(" ").toLowerCase();
+ return text.includes("task");
+}
+function isCompleted(data){
+ const status=String(data.status||"").toLowerCase();
+ return !status || ["completed","complete","approved","success","successful"].includes(status);
+}
+function showAdmin(){
+ $("sideAdmin").hidden=false;
+ $("moreAdmin").hidden=false;
+}
+async function logout(){
+ try{
+  await signOut(auth);
+  window.location.replace("login.html");
+ }catch(e){
+  console.error(e);
+  alert("Logout failed. Please try again.");
+ }
+}
+$("sideLogout").addEventListener("click",e=>{
+ e.preventDefault();logout();
 });
+$("moreLogout").addEventListener("click",logout);
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ try{
+  // MEMBER PROFILE
+  const userSnap=await getDoc(doc(db,"users",user.uid));
+  if(!userSnap.exists()){
+   alert("Your member account was not found.");
+   return;
+  }
+
+  const u=userSnap.data();
+  const name=u.displayName||u.name||u.fullName||user.displayName||"Member";
+  const photo=u.photoURL||u.photoUrl||u.profilePhoto||
+              u.profileImage||u.photoURL||user.photoURL||"";
+
+  set("headerName","Welcome, "+name);
+  set("welcomeName","Welcome, "+name);
+  set("moreName",name);
+
+  ["headerPhoto","heroPhoto","morePhoto"].forEach(id=>{
+   $(id).src=photo||photoFallback;
+   $(id).onerror=()=>{$(id).src=photoFallback};
+  });
+
+  const status=String(u.status||"inactive").toLowerCase();
+  const statusEl=$("accountStatus");
+  statusEl.textContent="Account Status: "+status.toUpperCase();
+  if(status==="active")statusEl.classList.add("active");
+  set("moreStatus","Account Status: "+status.toUpperCase());
+
+  // MEMBER MONEY
+  const balance=Number(u.balance??0);
+  const lifetime=Number(u.totalEarning??u.totalEarned??0);
+  set("balance",money(balance));
+  set("totalEarning",money(lifetime));
+  set("summaryLifetime",money(lifetime));
+
+  // ADMIN VISIBILITY - UI ONLY.
+  // admin.html and Firestore Rules must independently enforce admin access.
+  const role=String(u.role||"").toLowerCase();
+  if(role==="admin")showAdmin();
+
+  // PUBLIC SITE STATISTICS
+  try{
+   const statsSnap=await getDoc(doc(db,"publicStats","dashboard"));
+   if(statsSnap.exists()){
+    const s=statsSnap.data();
+    set("totalMembers",number(s.totalMembers??0));
+    set("activeMembers",number(s.activeMembers??0));
+    set("totalSiteEarning",money(s.totalSiteEarning??0));
+    set("totalReferrals",number(s.totalReferral??s.totalReferrals??0));
+   }else{
+    ["totalMembers","activeMembers","totalReferrals"].forEach(id=>set(id,"0"));
+    set("totalSiteEarning","Not available");
+   }
+  }catch(e){
+   console.error("Public statistics:",e);
+   ["totalMembers","activeMembers","totalReferrals","totalSiteEarning"]
+    .forEach(id=>set(id,"Unavailable"));
+  }
+
+  // MEMBER REFERRAL COUNT
+  set("myReferrals",number(
+   u.totalReferrals??u.referralCount??u.referredUsersCount??0
+  ));
+
+  // AVAILABLE TASKS
+  try{
+   const tasksSnap=await getDocs(query(
+    collection(db,"tasks"),where("enabled","==",true)
+   ));
+   set("availableTasks",number(tasksSnap.size));
+  }catch(e){
+   console.error("Tasks count:",e);
+   set("availableTasks","Unavailable");
+  }
+
+  // MEMBER TASK SUMMARY AND TASK INCOME
+  try{
+   // Transactions in this project use uid, not userId.
+   const txSnap=await getDocs(query(
+    collection(db,"transactions"),where("uid","==",user.uid)
+   ));
+
+   const records=txSnap.docs.map(d=>d.data());
+   const taskRecords=records.filter(d=>taskTransaction(d)&&isCompleted(d));
+
+   const now=new Date();
+   const yesterday=new Date(now);
+   yesterday.setDate(now.getDate()-1);
+
+   let todayCount=0,yesterdayCount=0;
+   let todayIncome=0,yesterdayIncome=0;
+
+   taskRecords.forEach(d=>{
+    const date=getDate(d.createdAt||d.timestamp);
+    if(!date)return;
+    const amount=Number(d.amount??0);
+    if(sameDay(date,now)){
+     todayCount++;
+     todayIncome+=amount;
+    }else if(sameDay(date,yesterday)){
+     yesterdayCount++;
+     yesterdayIncome+=amount;
+    }
+   });
+
+   const totalCount=Number(
+    u.tasksCompleted??u.totalTasksCompleted??taskRecords.length
+   );
+
+   set("tasksCompleted",number(totalCount));
+   set("tasksToday",number(
+    u.tasksCompletedToday??todayCount
+   ));
+   set("tasksYesterday",number(
+    u.tasksCompletedYesterday??yesterdayCount
+   ));
+   set("incomeToday",money(
+    u.taskIncomeToday??todayIncome
+   ));
+   set("incomeYesterday",money(
+    u.taskIncomeYesterday??yesterdayIncome
+   ));
+
+  }catch(e){
+   console.error("Task summary:",e);
+   set("tasksCompleted",number(u.tasksCompleted??u.totalTasksCompleted??0));
+   set("tasksToday",number(u.tasksCompletedToday??0));
+   set("tasksYesterday",number(u.tasksCompletedYesterday??0));
+   set("incomeToday",money(u.taskIncomeToday??0));
+   set("incomeYesterday",money(u.taskIncomeYesterday??0));
+  }
+
+ }catch(error){
+  console.error("Dashboard error:",error);
+  alert("Dashboard data could not be loaded. Please refresh the page.");
+ }
+});
+</script>
+</body>
+</html>
