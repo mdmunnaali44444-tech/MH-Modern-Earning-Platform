@@ -480,10 +480,9 @@ onAuthStateChanged(auth,async user=>{
   );
 
   // Admin link: use a trusted Firebase custom claim, not a client-editable role field
-  const token=await user.getIdTokenResult();
-  if(token.claims.admin===true){
-   $("adminLink").style.display="flex";
-  }
+  if(String(userData.role || "").toLowerCase() === "admin"){
+  $("adminLink").style.display="flex";
+}
 
   // Public aggregate statistics: one public document
   try{
