@@ -89,13 +89,8 @@ form.addEventListener("submit", async (event) => {
   const password = document.getElementById("pass").value;
   const refer = document.getElementById("refer").value.trim();
 
-  if (!name || !email || !password) {
-    showMessage("Please fill in all required fields.");
-    return;
-  }
-
-  if (password.length < 6) {
-    showMessage("Password must be at least 6 characters.");
+  if (!name || !email || password.length < 6) {
+    showMessage("Please enter valid account details.");
     return;
   }
 
@@ -107,9 +102,7 @@ form.addEventListener("submit", async (event) => {
 
   try {
     const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
+      auth, email, password
     );
 
     createdUser = credential.user;
@@ -117,9 +110,11 @@ form.addEventListener("submit", async (event) => {
     await setDoc(doc(db, "users", createdUser.uid), {
       uid: createdUser.uid,
       displayName: name,
-      email: email,
+      email: createdUser.email,
       role: "member",
       status: "active",
+      balance: 0,
+      totalEarning: 0,
       referralCodeEntered: refer,
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
@@ -127,10 +122,7 @@ form.addEventListener("submit", async (event) => {
 
     await signOut(auth);
 
-    showMessage(
-      "Account created successfully! Redirecting to Login...",
-      "#00ff88"
-    );
+    showMessage("Account created successfully! Redirecting to Login...", "#00ff88");
 
     setTimeout(() => {
       window.location.href = "login.html";
@@ -139,17 +131,18 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     console.error("Signup error:", error);
 
-    const errors = {
-      "auth/email-already-in-use": "This email is already registered. Please log in.",
-      "auth/invalid-email": "Please enter a valid email address.",
-      "auth/weak-password": "Please choose a stronger password.",
-      "auth/network-request-failed": "Network error. Check your internet connection.",
-      "permission-denied": "Database permission denied. Please contact support."
-    };
-
-    if (createdUser && error.code === "permission-denied") {
-      showMessage("Account was created, but profile saving failed. Please contact support.");
+    if (createdUser) {
+      showMessage(
+        "Authentication account created, but profile saving failed. Contact support before trying signup again."
+      );
     } else {
+      const errors = {
+        "auth/email-already-in-use": "This email is already registered. Please log in.",
+        "auth/invalid-email": "Please enter a valid email address.",
+        "auth/weak-password": "Please choose a stronger password.",
+        "auth/network-request-failed": "Network error. Check your internet connection."
+      };
+
       showMessage(errors[error.code] || "Signup failed: " + error.message);
     }
   } finally {
