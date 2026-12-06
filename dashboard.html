@@ -495,7 +495,11 @@ try {
 
   $("totalMembers").textContent = totalMembers;
   $("activeMembers").textContent = activeMembers;
+const totalSiteEarning = usersSnap.docs.reduce((sum, doc) => {
+  return sum + Number(doc.data().totalEarning || 0);
+}, 0);
 
+$("totalSiteEarning").textContent = money(totalSiteEarning);
 } catch(error) {
   console.error("Member statistics error:", error);
   showError("totalMembers", "Unavailable");
