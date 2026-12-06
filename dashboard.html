@@ -397,163 +397,215 @@ import {getAuth,onAuthStateChanged}
  from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 import {getFirestore,doc,getDoc,collection,
- query,where,orderBy,limit,getDocs}
- from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  collection,
+  query,
+  where,
+  orderBy,
+  limit,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
- authDomain: "mh-modern-earning-platform.firebaseapp.com",
- projectId: "mh-modern-earning-platform",
- storageBucket: "mh-modern-earning-platform.firebasestorage.app",
- messagingSenderId: "743565295091",
- appId: "1:743565295091:web:fdaf5dc868a38e24a6a686",
- measurementId: "G-WZMYQ9M3W4"
+  apiKey: "AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
+  authDomain: "mh-modern-earning-platform.firebaseapp.com",
+  projectId: "mh-modern-earning-platform",
+  storageBucket: "mh-modern-earning-platform.firebasestorage.app",
+  messagingSenderId: "743565295091",
+  appId: "1:743565295091:web:fdaf5dc868a38e24a6a686",
+  measurementId: "G-WZMYQ9M3W4"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const money=value=>{
- const n=Number(value);
- return "৳"+(Number.isFinite(n)?n:0).toLocaleString("en-BD",{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
+const money = value => {
+  const n = Number(value);
+  return "৳" + (Number.isFinite(n) ? n : 0).toLocaleString("en-BD", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 };
 
-const number=value=>{
- const n=Number(value);
- return Number.isFinite(n)?n.toLocaleString("en-BD"):"0";
+const number = value => {
+  const n = Number(value);
+  return Number.isFinite(n) ? n.toLocaleString("en-BD") : "0";
 };
 
-const showError=(id,message)=>{
- const el=$(id);
- if(el) el.textContent=message;
+const showError = (id, message) => {
+  const el = $(id);
+  if (el) el.textContent = message;
 };
 
-function safeText(value){
- return String(value??"").replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
+function safeText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
 }
 
-function formatDate(timestamp){
- if(!timestamp)return "";
- const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
- if(Number.isNaN(date.getTime()))return "";
- return date.toLocaleString("en-BD",{
-  day:"numeric",month:"short",hour:"numeric",minute:"2-digit"
- });
+function formatDate(timestamp) {
+  if (!timestamp) return "";
+  const date = timestamp.toDate ? timestamp.toDate() : new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString("en-BD", {
+    day: "numeric",
+    month: "short",
+    hour: "numeric",
+    minute: "2-digit"
+  });
 }
 
-onAuthStateChanged(auth,async user=>{
- if(!user){
-  window.location.replace("login.html");
-  return;
- }
-
- try{
-  // Verify signed-in user and read own account
-  const userRef=doc(db,"users",user.uid);
-  const userSnap=await getDoc(userRef);
-
-  if(!userSnap.exists()){
-   showError("balance","Account not found");
-   showError("totalEarning","Account not found");
-   showError("activityList","Your account information was not found.");
-   return;
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    window.location.replace("login.html");
+    return;
   }
 
-  const userData=userSnap.data();
+  try {
+    // Read signed-in member account
+    const userRef = doc(db, "users", user.uid);
+    const userSnap = await getDoc(userRef);
 
-  $("memberName").textContent=
-   "Welcome, "+(userData.name||userData.fullName||"Member");
+    if (!userSnap.exists()) {
+      showError("balance", "Account not found");
+      showError("totalEarning", "Account not found");
+      showError("activityList", "Your account information was not found.");
+      return;
+    }
 
-  // Personal balance and lifetime earning
-  $("balance").textContent=money(userData.balance??0);
+    const userData = userSnap.data();
 
-  // totalEarning must be the lifetime earning field maintained by trusted backend
-  $("totalEarning").textContent=money(
-   userData.totalEarning??userData.totalEarned??0
-  );
+    $("memberName").textContent =
+      "Welcome, " + (
+        userData.name ||
+        userData.fullName ||
+        userData.displayName ||
+        "Member"
+      );
 
-  // Admin link: use a trusted Firebase custom claim, not a client-editable role field
-  if(String(userData.role || "").toLowerCase() === "admin"){
-  $("adminLink").style.display="flex";
-}
-// Automatic member statistics
-try {
-  const usersSnap = await getDocs(collection(db, "users"));
+    // Personal balance and lifetime earning
+    $("balance").textContent = money(userData.balance ?? 0);
 
-  const totalMembers = usersSnap.size;
+    $("totalEarning").textContent = money(
+      userData.totalEarning ?? userData.totalEarned ?? 0
+    );
 
-  const activeMembers = usersSnap.docs.filter(doc => {
-    return String(doc.data().status || "").toLowerCase() === "active";
-  }).length;
+    // Admin link
+    const adminLink = $("adminLink");
+    if (
+      adminLink &&
+      String(userData.role || "").toLowerCase() === "admin"
+    ) {
+      adminLink.style.display = "flex";
+    }
 
-  $("totalMembers").textContent = totalMembers;
-  $("activeMembers").textContent = activeMembers;
-const totalSiteEarning = usersSnap.docs.reduce((sum, doc) => {
-  return sum + Number(doc.data().totalEarning || 0);
-}, 0);
+    // Public dashboard statistics
+    try {
+      const statsSnap = await getDoc(
+        doc(db, "publicStats", "dashboard")
+      );
 
-$("totalSiteEarning").textContent = money(totalSiteEarning);
-} catch(error) {
-  console.error("Member statistics error:", error);
-  showError("totalMembers", "Unavailable");
-  showError("activeMembers", "Unavailable");
-}
+      if (!statsSnap.exists()) {
+        throw new Error("Dashboard statistics not found");
+      }
 
-  // Recent transactions belonging to the signed-in member only
-  const activityList=$("activityList");
+      const stats = statsSnap.data();
 
-  try{
-   const activityQuery=query(
-    collection(db,"transactions"),
-    where("userId","==",user.uid),
-    orderBy("createdAt","desc"),
-    limit(5)
-   );
+      showError(
+        "totalMembers",
+        number(stats.totalMembers)
+      );
 
-   const activitySnap=await getDocs(activityQuery);
+      showError(
+        "activeMembers",
+        number(stats.activeMembers)
+      );
 
-   if(activitySnap.empty){
-    activityList.innerHTML=
-     '<div class="notice">No activity yet. Complete an approved task to see activity here.</div>';
-   }else{
-    activityList.innerHTML=activitySnap.docs.map(item=>{
-     const a=item.data();
-     const title=safeText(a.type||"Account activity");
-     const status=safeText(a.status||"");
-     const amount=money(a.amount??0);
-     const date=formatDate(a.createdAt);
+      showError(
+        "totalSiteEarning",
+        money(stats.totalSiteEarning)
+      );
 
-     return `
-      <div class="activity-row">
-       <div>
-        <strong>${title}</strong>
-        <small>${status}${date?" • "+safeText(date):""}</small>
-       </div>
-       <div class="activity-amount">${amount}</div>
-      </div>`;
-    }).join("");
-   }
-  }catch(error){
-   console.error("Activity loading error:",error);
-   activityList.innerHTML=
-    '<div class="notice">Activity could not be loaded. Check Firestore permissions and the transactions query index.</div>';
+      if ($("totalReferral")) {
+        showError(
+          "totalReferral",
+          number(stats.totalReferral)
+        );
+      }
+
+    } catch (error) {
+      console.error("Statistics error:", error);
+      showError("totalMembers", "Unavailable");
+      showError("activeMembers", "Unavailable");
+      showError("totalSiteEarning", "Unavailable");
+      showError("totalReferral", "Unavailable");
+    }
+
+    // Recent transactions belonging to signed-in member only
+    const activityList = $("activityList");
+
+    try {
+      const activityQuery = query(
+        collection(db, "transactions"),
+        where("userId", "==", user.uid),
+        orderBy("createdAt", "desc"),
+        limit(5)
+      );
+
+      const activitySnap = await getDocs(activityQuery);
+
+      if (activitySnap.empty) {
+        activityList.innerHTML =
+          '<div class="notice">No activity yet. Complete an approved task to see activity here.</div>';
+      } else {
+        activityList.innerHTML = activitySnap.docs.map(item => {
+          const a = item.data();
+          const title = safeText(a.type || "Account activity");
+          const status = safeText(a.status || "");
+          const amount = money(a.amount ?? 0);
+          const date = formatDate(a.createdAt);
+
+          return `
+            <div class="activity-row">
+              <div>
+                <strong>${title}</strong>
+                <small>${status}${date ? " • " + safeText(date) : ""}</small>
+              </div>
+              <div class="activity-amount">${amount}</div>
+            </div>`;
+        }).join("");
+      }
+
+    } catch (error) {
+      console.error("Activity loading error:", error);
+      activityList.innerHTML =
+        '<div class="notice">Activity could not be loaded. Check Firestore permissions and the transactions query index.</div>';
+    }
+
+  } catch (error) {
+    console.error("Dashboard loading error:", error);
+    showError("balance", "Could not load");
+    showError("totalEarning", "Could not load");
+    showError("activityList", "Dashboard data could not be loaded. Please refresh or contact support.");
   }
-
- }catch(error){
-  console.error("Dashboard loading error:",error);
-  showError("balance","Could not load");
-  showError("totalEarning","Could not load");
-  $("activityList").innerHTML=
-   '<div class="notice">Dashboard data could not be loaded. Please refresh or contact support.</div>';
- }
 });
-</script>
-</body>
-</html>
