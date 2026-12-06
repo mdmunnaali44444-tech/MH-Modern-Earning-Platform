@@ -4,213 +4,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080014">
 <title>MH | Modern Earning Platform</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
---bg:#050008;--panel:#0a0018;--blue:#a855f7;
---cyan:#e879f9;--text:#ffffff;--muted:#c4b5fd;
+ --bg:#080014;
+ --panel:#150827;
+ --purple:#a855f7;
+ --pink:#e879f9;
+ --text:#fff;
+ --muted:#c4b5fd;
 }
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;
+}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit;cursor:pointer}
 .app{display:flex;gap:13px;padding:12px;min-height:100vh}
 
 /* SIDEBAR */
 .sidebar{
-width:235px;flex-shrink:0;
-.sidebar{width:260px;background:linear-gradient(180deg,#1a0033,#050008);border:1px solid #a855f7;
-border-radius:19px;padding:15px 11px;box-shadow:0 0 20px #a855f733;
-display:flex;flex-direction:column;gap:16px;height:calc(100vh - 24px);position:sticky;top:12px}
+ width:245px;flex-shrink:0;
+ background:linear-gradient(180deg,#1a0033,#080014);
+ border:1px solid var(--purple);
+ border-radius:19px;padding:15px 11px;
+ box-shadow:0 0 20px #a855f733;
+ display:flex;flex-direction:column;gap:16px;
+ height:calc(100vh - 24px);
+ position:sticky;top:12px;overflow-y:auto;
 }
-.logo{text-align:center;padding:13px 5px 22px;border-bottom:1px solid #174c88;margin-bottom:14px}
-color:#e879f9;...text-shadow:0 0 18px #a855f7
-.logo p{font-size:10px;letter-spacing:1px;color:#d7eaff;margin-top:4px}
+.logo{
+ text-align:center;padding:13px 5px 22px;
+ border-bottom:1px solid #a855f755;
+}
+.logo strong{
+ font-size:25px;color:var(--pink);
+ text-shadow:0 0 18px var(--purple);
+}
+.logo p{font-size:10px;letter-spacing:1px;color:#d7c8ff;margin-top:5px}
 .nav a{
-display:flex;align-items:center;gap:12px;
-padding:12px 10px;margin:4px 0;
-border-radius:10px;font-size:13px;color:#dceaff;
-border:1px solid transparent;transition:.2s;
+ display:flex;align-items:center;gap:12px;
+ padding:12px 10px;margin:4px 0;
+ border-radius:10px;font-size:13px;color:#e9d5ff;
+ border:1px solid transparent;transition:.2s;
 }
 .nav a span{font-size:19px;width:25px;text-align:center}
 .nav a:hover,.nav a.active{
-.nav a.active{background:#a855f7;color:#fff;box-shadow:0 0 16px #a855f766}
-.nav a.active .ic{color:#fff}
+ background:linear-gradient(90deg,#7c3aed,#a855f7);
+ color:white;box-shadow:0 0 16px #a855f766;
 }
 .nav a.admin{border-color:#a97820;color:#ffe09a}
 
 /* MAIN */
 .main{flex:1;min-width:0}
 .topbar{
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;padding:14px 18px;min-height:75px;
-background:var(--panel);border:1px solid #126ac0;
-border-radius:16px;box-shadow:0 0 15px #006aff22;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;padding:14px 18px;min-height:75px;
+ background:var(--panel);border:1px solid var(--purple);
+ border-radius:16px;box-shadow:0 0 15px #a855f722;
 }
 .topleft{display:flex;align-items:center;gap:12px}
 .topbar h2{font-size:20px}
 .topbar p{font-size:11px;color:var(--muted);margin-top:5px}
 .actions{display:flex;align-items:center;gap:9px}
 .action{
-background:#a855f7;border:1px solid #a855f7;color:white;
-padding:10px 12px;border-radius:10px;
+ background:#7c3aed;border:1px solid var(--pink);
+ color:white;padding:10px 12px;border-radius:10px;
 }
 .avatar{
-width:39px;height:39px;border-radius:50%;
-display:grid;place-items:center;background:linear-gradient(135deg,#a855f7,#e879f9);
-font-size:21px;border:2px solid #e879f9;
+ width:39px;height:39px;border-radius:50%;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#a855f7,#e879f9);
+ font-size:21px;border:2px solid var(--pink);
 }
 #toggle{display:none}
 
 /* HERO */
- .hero{
-position:relative;overflow:hidden;
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;min-height:245px;padding:27px 30px;margin-top:14px;
-border:1px solid #a855f7;border-radius:19px;
-background:
-radial-gradient(ellipse at 80% 50%,#a855f766,transparent 40%),
-linear-gradient(110deg,#1a0033,#7c3aed 55%,#a855f7);
-box-shadow:0 0 20px #a855f755;
-}
- .hero:after{
-content:"";position:absolute;inset:0;pointer-events:none;
-background:repeating-linear-gradient(135deg,transparent 0 45px,#25aaff0b 46px 48px);
+.hero{
+ position:relative;overflow:hidden;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;min-height:205px;padding:25px 28px;margin-top:14px;
+ border:1px solid var(--pink);border-radius:19px;
+ background:
+ radial-gradient(ellipse at 80% 50%,#a855f766,transparent 40%),
+ linear-gradient(110deg,#1a0033,#7c3aed 55%,#a855f7);
+ box-shadow:0 0 20px #a855f755;
 }
 .hero-content{position:relative;z-index:1;max-width:590px}
-.hero .welcome{font-size:12px;color:#6bdfff;letter-spacing:2px;margin-bottom:9px}
-.hero h1{font-size:clamp(27px,4vw,43px);margin-bottom:12px}
-.hero h1 span{color:#27caff;text-shadow:0 0 17px #00aaff}
-.hero p{font-size:14px;line-height:1.8;color:#d8eaff}
+.welcome{font-size:11px;color:#f0abfc;letter-spacing:2px;margin-bottom:9px}
+.hero h1{font-size:clamp(27px,4vw,40px);margin-bottom:10px}
+.hero h1 span{color:#f0abfc;text-shadow:0 0 17px #e879f9}
+.hero p{font-size:13px;line-height:1.8;color:#f3e8ff}
 .hero-btn{
-display:inline-block;margin-top:17px;padding:11px 19px;
-border-radius:9px;background:linear-gradient(90deg,#a855f7,#e879f9);
-font-size:13px;font-weight:bold;box-shadow:0 0 15px #a855f766;
+ display:inline-block;margin-top:15px;padding:11px 19px;
+ border-radius:9px;background:linear-gradient(90deg,#a855f7,#e879f9);
+ font-size:13px;font-weight:bold;
 }
-.hero-art{
-position:relative;z-index:1;min-width:180px;
-display:grid;place-items:center;
-}
+.hero-art{position:relative;z-index:1;min-width:130px;display:grid;place-items:center}
 .hero-orb{
-width:165px;height:165px;border-radius:50%;
-display:grid;place-items:center;
-background:radial-gradient(circle at 35% 30%,#f3e8ff,#a855f7 45%,#7c3aed 75%);
-border:2px solid #e879f9;
-box-shadow:0 0 30px #a855f7, inset 0 0 22px #e879f966;
-font-size:86px;
+ width:130px;height:130px;border-radius:50%;
+ display:grid;place-items:center;
+ background:radial-gradient(circle at 35% 30%,#f3e8ff,#a855f7 45%,#7c3aed 75%);
+ border:2px solid var(--pink);
+ box-shadow:0 0 30px #a855f7;font-size:68px;
 }
-.coin{position:absolute;right:0;top:4px;font-size:31px;filter:drop-shadow(0 0 8px gold)}
-.coin2{position:absolute;left:0;bottom:0;font-size:29px}
+
+/* PERSONAL BALANCE */
+.money-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;margin-top:14px;
+}
+.money-card{
+ padding:19px;border-radius:16px;
+ border:1px solid var(--pink);
+ background:linear-gradient(135deg,#3b0764,#7c3aed);
+ box-shadow:0 0 15px #a855f733;
+ min-width:0;
+}
+.money-card.earning{
+ background:linear-gradient(135deg,#4a044e,#9333ea);
+}
+.money-card small{font-size:11px;color:#f3e8ff}
+.money-card strong{
+ display:block;font-size:clamp(22px,4vw,30px);
+ margin-top:12px;overflow-wrap:anywhere;
+}
+.money-card p{font-size:10px;color:#e9d5ff;margin-top:7px}
 
 /* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
-.stat{
-padding:17px 12px;min-height:130px;border-radius:16px;
-border:1px solid #a855f7;
-background:linear-gradient(145deg,#2e1065,#7c3aed);
-box-shadow:0 0 13px #a855f733;
+.stats{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;margin-top:14px;
 }
-.stat:nth-child(2){background:linear-gradient(145deg,#4a044e,#a855f7);border-color:#e879f9}
-.stat:nth-child(3){background:linear-gradient(145deg,#3b0764,#7c3aed);border-color:#c084fc}
-.stat:nth-child(4){background:linear-gradient(145deg,#581c87,#9333ea);border-color:#d8b4fe}
+.stat{
+ padding:16px 12px;min-height:115px;border-radius:16px;
+ border:1px solid var(--purple);
+ background:linear-gradient(145deg,#2e1065,#7c3aed);
+ box-shadow:0 0 13px #a855f733;min-width:0;
+}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{font-size:26px}
-.stat small{font-size:11px;color:#e1edff}
-.stat strong{display:block;font-size:26px;margin-top:15px}
-.stat em{font-size:10px;font-style:normal;color:#d2e9ff}
+.stat-icon{font-size:24px}
+.stat small{font-size:10px;color:#f3e8ff}
+.stat strong{display:block;font-size:23px;margin-top:13px;overflow-wrap:anywhere}
+.stat em{font-size:10px;font-style:normal;color:#e9d5ff}
 
 /* CONTENT */
 .content-grid{
-display:grid;grid-template-columns:1.45fr 1fr;
-gap:13px;margin-top:14px;
+ display:grid;grid-template-columns:1.4fr 1fr;
+ gap:13px;margin-top:14px;
 }
 .section{
-padding:17px;background:linear-gradient(145deg,#1e1b4b,#4c1d95);
-border:1px solid #a855f7;border-radius:16px;
-box-shadow:0 0 13px #a855f722;min-width:0;
+ padding:17px;background:linear-gradient(145deg,#1e1b4b,#4c1d95);
+ border:1px solid var(--purple);border-radius:16px;
+ box-shadow:0 0 13px #a855f722;min-width:0;
 }
 .section-title{
-display:flex;align-items:center;justify-content:space-between;
-gap:10px;margin-bottom:15px;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-bottom:15px;
 }
-.section-title h2{font-size:17px}
-.more{font-size:11px;color:#52caff}
-.task-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.task{
-display:flex;align-items:center;gap:10px;padding:12px;
-background:#2e1065;border:1px solid #a855f766;border-radius:12px;
-}
-.task-icon{font-size:25px}
-.task-info{flex:1;min-width:0}
-.task-info h3{font-size:12px;margin-bottom:5px}
-.task-info p{font-size:10px;color:var(--muted)}
-.pending{font-size:10px;color:#ffce65}
-.notice{
-padding:12px;margin-top:12px;border-radius:12px;
-background:linear-gradient(90deg,#4a044e,#7c3aed);
-border:1px solid #e879f9;color:#fdf4ff;font-size:11px;
-}
-/* REFERRAL */
-.referral{
-background:radial-gradient(circle at 90% 30%,#7c3aed,#2e1065);
-border-color:#e879f9;
-}
-.referral h2{font-size:19px;color:#fdf4ff}
-.referral p{font-size:12px;color:#e9d5ff;line-height:1.5}
-.referral-icon{font-size:49px;text-align:center;margin:12px}
-.ref-btn{
-display:inline-block;background:linear-gradient(90deg,#a855f7,#e879f9);color:#fff;
-padding:11px 17px;border-radius:20px;font-weight:800;
-}
+.section-title h2{font-size:16px}
+.more{font-size:11px;color:#f0abfc}
 .activity-row{
-display:flex;justify-content:space-between;align-items:center;
-padding:12px 2px;border-bottom:1px solid #a855f733;
-font-size:12px;color:#e9d5ff;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;padding:12px 2px;
+ border-bottom:1px solid #a855f733;
+ font-size:12px;color:#e9d5ff;
 }
-.activity-row small{color:#c4b5fd}
+.activity-row small{display:block;color:#c4b5fd;margin-top:4px}
+.activity-amount{font-weight:bold;text-align:right;white-space:nowrap}
+.notice{
+ padding:12px;margin-top:8px;border-radius:12px;
+ background:#2e1065;border:1px solid #a855f7;
+ color:#f3e8ff;font-size:11px;line-height:1.6;
+}
 .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
 .quick{
-background:#2e1065;border:1px solid #a855f766;
-padding:14px;border-radius:11px;
+ display:block;background:#2e1065;border:1px solid #a855f766;
+ padding:14px;border-radius:11px;
 }
-.quick strong{display:block;font-size:12px;color:#e9d5ff}
+.quick strong{display:block;font-size:12px;color:#e9d5ff;margin-top:5px}
 .quick span{font-size:22px;color:#f0abfc}
-.footer{text-align:center;color:#a78bfa;font-size:11px;padding:14px}
+.referral{
+ margin-top:14px;padding:18px;border:1px solid var(--pink);
+ border-radius:16px;background:radial-gradient(circle at 90% 30%,#7c3aed,#2e1065);
+}
+.referral h2{font-size:18px;color:#fdf4ff}
+.referral p{font-size:12px;color:#e9d5ff;margin-top:7px}
+.ref-btn{
+ display:inline-block;margin-top:13px;
+ background:linear-gradient(90deg,#a855f7,#e879f9);
+ color:#fff;padding:10px 17px;border-radius:20px;font-weight:bold;
+}
+.footer{text-align:center;color:#a78bfa;font-size:11px;padding:16px}
 
 /* MOBILE */
 @media(max-width:900px){
-.sidebar{
-position:fixed;z-index:20;top:0;bottom:0;left:-260px;
-width:245px;overflow-y:auto;transition:left .25s;
-border-radius:0 17px 17px 0;
-}
-.sidebar.open{left:0}
-#toggle{display:block}
-.content-grid{grid-template-columns:1fr}
+ .sidebar{
+  position:fixed;z-index:20;top:0;bottom:0;left:-270px;
+  width:255px;height:100vh;overflow-y:auto;
+  transition:left .25s;border-radius:0 17px 17px 0;
+ }
+ .sidebar.open{left:0}
+ #toggle{display:block}
+ .content-grid{grid-template-columns:1fr}
 }
 @media(max-width:600px){
-.app{padding:6px;gap:0}
-.topbar{min-height:65px;padding:10px}
-.topbar h2{font-size:16px}
-.topbar p{font-size:10px}
-.actions{gap:5px}
-.action{padding:8px}
-.hero{min-height:180px;padding:18px 14px}
-.hero h1{font-size:25px}
-.hero p{font-size:11px}
-.hero .welcome{font-size:10px}
-.hero-art{min-width:90px}
-.hero-orb{width:91px;height:91px;font-size:49px}
-.coin{font-size:20px}
-.coin2{font-size:18px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.stat{min-height:112px;padding:12px 9px}
-.stat strong{font-size:22px;margin-top:10px}
-.stat small{font-size:10px}
-.section{padding:13px}
-.section-title h2{font-size:15px}
-.task-list{grid-template-columns:1fr}
-.task{padding:12px}
+ .app{padding:6px;gap:0}
+ .topbar{min-height:65px;padding:10px}
+ .topbar h2{font-size:15px}
+ .topbar p{font-size:10px}
+ .actions{gap:5px}
+ .action{padding:8px}
+ .hero{min-height:165px;padding:17px 13px}
+ .hero h1{font-size:24px}
+ .hero p{font-size:10px}
+ .welcome{font-size:9px}
+ .hero-art{min-width:80px}
+ .hero-orb{width:83px;height:83px;font-size:43px}
+ .money-grid{gap:8px}
+ .money-card{padding:13px 10px}
+ .money-card strong{font-size:20px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{min-height:105px;padding:11px 9px}
+ .stat strong{font-size:20px;margin-top:9px}
+ .section{padding:13px}
+ .quick{padding:12px}
 }
 </style>
 </head>
@@ -223,6 +244,7 @@ border-radius:0 17px 17px 0;
   <strong>👑 MH</strong>
   <p>MODERN EARNING PLATFORM</p>
  </div>
+
  <nav class="nav">
   <a class="active" href="dashboard.html"><span>🏠</span>Dashboard</a>
   <a href="tasks.html"><span>📋</span>Tasks</a>
@@ -237,7 +259,9 @@ border-radius:0 17px 17px 0;
   <a href="support.html"><span>🎧</span>Help & Support</a>
   <a href="terms.html"><span>📄</span>Terms & Conditions</a>
   <a href="privacy.html"><span>🔐</span>Privacy Policy</a>
-  <a class="admin" id="adminLink" href="admin.html" style="display:none;"><span>⚙️</span>Admin Panel</a>
+  <a class="admin" id="adminLink" href="admin.html" style="display:none">
+   <span>⚙️</span>Admin Panel
+  </a>
  </nav>
 </aside>
 
@@ -245,10 +269,10 @@ border-radius:0 17px 17px 0;
 
 <header class="topbar">
  <div class="topleft">
-  <button class="action" id="toggle">☰</button>
+  <button class="action" id="toggle" aria-label="Open menu">☰</button>
   <div>
    <h2>Member Dashboard</h2>
-   <p>Welcome to your MH account</p>
+   <p id="memberName">Welcome to your MH account</p>
   </div>
  </div>
  <div class="actions">
@@ -262,20 +286,30 @@ border-radius:0 17px 17px 0;
  <div class="hero-content">
   <div class="welcome">WELCOME TO YOUR DIGITAL WORLD</div>
   <h1>Welcome to <span>MH</span></h1>
-  <p>
-   Modern Earning Platform<br>
-   Discover verified opportunities, manage your tasks
-   and keep track of your account.
-  </p>
+  <p>Modern Earning Platform<br>
+  Discover opportunities, manage your tasks and track your account.</p>
   <a class="hero-btn" href="tasks.html">Explore Tasks →</a>
  </div>
  <div class="hero-art">
   <div class="hero-orb">👑</div>
-  <span class="coin">🪙</span>
-  <span class="coin2">💎</span>
  </div>
 </section>
 
+<!-- MEMBER MONEY -->
+<section class="money-grid">
+ <div class="money-card">
+  <small>👛 YOUR BALANCE</small>
+  <strong id="balance">Loading...</strong>
+  <p>Your current account balance</p>
+ </div>
+ <div class="money-card earning">
+  <small>📈 TOTAL EARNING</small>
+  <strong id="totalEarning">Loading...</strong>
+  <p>Your lifetime earning from MH</p>
+ </div>
+</section>
+
+<!-- PUBLIC SITE STATISTICS -->
 <section class="stats">
  <div class="stat">
   <div class="stat-top"><span class="stat-icon">👥</span><small>MEMBERS</small></div>
@@ -286,34 +320,44 @@ border-radius:0 17px 17px 0;
   <strong id="activeMembers">...</strong><em>Active Members</em>
  </div>
  <div class="stat">
-  <div class="stat-top"><span class="stat-icon">📋</span><small>TASKS</small></div>
-  <strong id="totalTasks">...</strong><em>Total Task Slots</em>
+  <div class="stat-top"><span class="stat-icon">💰</span><small>SITE EARNING</small></div>
+  <strong id="totalSiteEarning">...</strong><em>Total Site Earning</em>
  </div>
  <div class="stat">
-  <div class="stat-top"><span class="stat-icon">💰</span><small>REWARDS</small></div>
-  <strong id="totalRewards">...</strong><em>Total Rewards</em>
+  <div class="stat-top"><span class="stat-icon">📋</span><small>TASKS</small></div>
+  <strong id="totalTasks">...</strong><em>Available Tasks</em>
  </div>
 </section>
 
 <div class="content-grid">
 
  <section class="section">
-  <div class="section-title"><h2>📊 Recent Activity</h2><a href="transactions.html" class="more">View All →</a></div>
-  <div class="activity-list" id="activityList">
-<div class="notice">Loading activity...</div>
-</div>
+  <div class="section-title">
+   <h2>📊 Recent Activity</h2>
+   <a href="transactions.html" class="more">View All →</a>
+  </div>
+  <div id="activityList">
+   <div class="notice">Loading activity...</div>
+  </div>
+ </section>
 
  <section class="section">
   <div class="section-title"><h2>🚀 Quick Access</h2></div>
   <div class="quick-grid">
    <a class="quick" href="balance.html"><span>👛</span><strong>My Balance</strong></a>
    <a class="quick" href="withdraw.html"><span>💸</span><strong>Withdraw</strong></a>
-   <a class="quick" href="mytasks.html"><span>📝</span><strong>My Tasks</strong></a>
+   <a class="quick" href="my-tasks.html"><span>📝</span><strong>My Tasks</strong></a>
    <a class="quick" href="support.html"><span>🎧</span><strong>Support</strong></a>
   </div>
  </section>
 
 </div>
+
+<section class="referral">
+ <h2>👥 Grow Together with MH</h2>
+ <p>Invite friends and earn referral rewards according to the referral program.</p>
+ <a href="referral.html" class="ref-btn">Invite Friends →</a>
+</section>
 
 <footer class="footer">
  © 2026 MH — Modern Earning Platform<br>
@@ -325,90 +369,190 @@ border-radius:0 17px 17px 0;
 
 <script>
 const sidebar=document.getElementById("sidebar");
+
 document.getElementById("toggle").addEventListener("click",()=>{
  sidebar.classList.toggle("open");
 });
+
 document.querySelector(".main").addEventListener("click",e=>{
  if(innerWidth<=900 && sidebar.classList.contains("open") &&
  !e.target.closest("#toggle")){
- sidebar.classList.remove("open");
+  sidebar.classList.remove("open");
  }
 });
 
-let bangla=false;
-document.getElementById("language").addEventListener("click",e=>{
- bangla=!bangla;
- e.target.textContent=bangla?"English":"বাংলা";
- document.documentElement.lang=bangla?"bn":"en";
- document.querySelector(".topbar h2").textContent=
- bangla?"সদস্য ড্যাশবোর্ড":"Member Dashboard";
+document.addEventListener("click",e=>{
+ if(innerWidth<=900 && sidebar.classList.contains("open") &&
+ !e.target.closest("#sidebar") && !e.target.closest("#toggle")){
+  sidebar.classList.remove("open");
+ }
 });
 </script>
- <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/...
+
+<script type="module">
+import {initializeApp}
+ from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {getAuth,onAuthStateChanged}
+ from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {getFirestore,doc,getDoc,collection,
+ query,where,orderBy,limit,getDocs}
+ from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
-  authDomain: "mh-modern-earning-platform.firebaseapp.com",
-  projectId: "mh-modern-earning-platform",
-  storageBucket: "mh-modern-earning-platform.firebasestorage.app",
-  messagingSenderId: "743565295091",
-  appId: "1:743565295091:web:fdaf5dc868a38e24a6a686",
-  measurementId: "G-WZMYQ9M3W4"
+ apiKey: "AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
+ authDomain: "mh-modern-earning-platform.firebaseapp.com",
+ projectId: "mh-modern-earning-platform",
+ storageBucket: "mh-modern-earning-platform.firebasestorage.app",
+ messagingSenderId: "743565295091",
+ appId: "1:743565295091:web:fdaf5dc868a38e24a6a686",
+ measurementId: "G-WZMYQ9M3W4"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) { window.location.href = "login.html"; return; }
-  const snap = await getDoc(doc(db, "users", user.uid));
-  if (snap.exists() && snap.data().role === "admin") {
-    document.getElementById("adminLink").style.display = "flex";
+const $=id=>document.getElementById(id);
+
+const money=value=>{
+ const n=Number(value);
+ return "৳"+(Number.isFinite(n)?n:0).toLocaleString("en-BD",{
+  minimumFractionDigits:2,maximumFractionDigits:2
+ });
+};
+
+const number=value=>{
+ const n=Number(value);
+ return Number.isFinite(n)?n.toLocaleString("en-BD"):"0";
+};
+
+const showError=(id,message)=>{
+ const el=$(id);
+ if(el) el.textContent=message;
+};
+
+function safeText(value){
+ return String(value??"").replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+function formatDate(timestamp){
+ if(!timestamp)return "";
+ const date=timestamp.toDate?timestamp.toDate():new Date(timestamp);
+ if(Number.isNaN(date.getTime()))return "";
+ return date.toLocaleString("en-BD",{
+  day:"numeric",month:"short",hour:"numeric",minute:"2-digit"
+ });
+}
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  window.location.replace("login.html");
+  return;
+ }
+
+ try{
+  // Verify signed-in user and read own account
+  const userRef=doc(db,"users",user.uid);
+  const userSnap=await getDoc(userRef);
+
+  if(!userSnap.exists()){
+   showError("balance","Account not found");
+   showError("totalEarning","Account not found");
+   showError("activityList","Your account information was not found.");
+   return;
   }
-});
-  // Balance - Same Everywhere
-const myBal = snap.exists() ? (snap.data().balance || 0) : 0;
-const balEl = document.getElementById('balance');
-if(balEl) balEl.textContent = "$" + Number(myBal).toFixed(2);
-localStorage.setItem('userBalance', myBal);
-document.querySelectorAll('.balance-amount').forEach(el=> el.textContent = "$" + Number(myBal).toFixed(2));
+
+  const userData=userSnap.data();
+
+  $("memberName").textContent=
+   "Welcome, "+(userData.name||userData.fullName||"Member");
+
+  // Personal balance and lifetime earning
+  $("balance").textContent=money(userData.balance??0);
+
+  // totalEarning must be the lifetime earning field maintained by trusted backend
+  $("totalEarning").textContent=money(
+   userData.totalEarning??userData.totalEarned??0
+  );
+
+  // Admin link: use a trusted Firebase custom claim, not a client-editable role field
+  const token=await user.getIdTokenResult();
+  if(token.claims.admin===true){
+   $("adminLink").style.display="flex";
+  }
+
+  // Public aggregate statistics: one public document
   try{
-  const usersSnap = await getDocs(collection(db, "users"));
-  const totalEl = document.getElementById("totalMembers");
-  const activeEl = document.getElementById("activeMembers");
-  if(totalEl) totalEl.textContent = usersSnap.size;
-  if(activeEl) activeEl.textContent = usersSnap.size;
-  const tasksSnap = await getDocs(collection(db, "tasks"));
-  const tasksEl = document.getElementById("totalTasks");
-  if(tasksEl) tasksEl.textContent = tasksSnap.size || 28;
-  let sum = 0;
-  tasksSnap.forEach(function(d){ sum += Number(d.data().reward || d.data().amount || 0); });
-  const rewEl = document.getElementById("totalRewards");
-  if(rewEl) rewEl.textContent = "৳" + sum;
-}catch(e){}
-  // Recent Activity - Real
-const activityList = document.getElementById('activityList');
-if(activityList){
-try{
-const snap = await getDocs(collection(db,"transactions"));
-let list = [];
-snap.forEach(d=>{ const a=d.data(); if(a.userId===user.uid) list.push(a); });
-list.sort((a,b)=> (b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
-list = list.slice(0,5);
-if(list.length===0){
-activityList.innerHTML = '<div class="notice">No activity yet. Complete a task to see activity here.</div>';
-} else {
-activityList.innerHTML = list.map(a=> `<div class="activity-row"><span>${a.type||'Activity'}</span><span><small>$${a.amount||0} - ${a.status||''}</small></span></div>`).join('');
-}
-}catch(e){
-activityList.innerHTML = '<div class="notice">No activity yet.</div>';
-}
-}
-  });
- </script>
- 
+   const statsSnap=await getDoc(doc(db,"publicStats","dashboard"));
+
+   if(statsSnap.exists()){
+    const stats=statsSnap.data();
+    $("totalMembers").textContent=number(stats.totalMembers??0);
+    $("activeMembers").textContent=number(stats.activeMembers??0);
+    $("totalSiteEarning").textContent=money(stats.totalSiteEarning??0);
+    $("totalTasks").textContent=number(stats.totalTasks??0);
+   }else{
+    ["totalMembers","activeMembers","totalSiteEarning","totalTasks"]
+     .forEach(id=>showError(id,"Not set"));
+   }
+  }catch(error){
+   console.error("Public statistics error:",error);
+   ["totalMembers","activeMembers","totalSiteEarning","totalTasks"]
+    .forEach(id=>showError(id,"Unavailable"));
+  }
+
+  // Recent transactions belonging to the signed-in member only
+  const activityList=$("activityList");
+
+  try{
+   const activityQuery=query(
+    collection(db,"transactions"),
+    where("userId","==",user.uid),
+    orderBy("createdAt","desc"),
+    limit(5)
+   );
+
+   const activitySnap=await getDocs(activityQuery);
+
+   if(activitySnap.empty){
+    activityList.innerHTML=
+     '<div class="notice">No activity yet. Complete an approved task to see activity here.</div>';
+   }else{
+    activityList.innerHTML=activitySnap.docs.map(item=>{
+     const a=item.data();
+     const title=safeText(a.type||"Account activity");
+     const status=safeText(a.status||"");
+     const amount=money(a.amount??0);
+     const date=formatDate(a.createdAt);
+
+     return `
+      <div class="activity-row">
+       <div>
+        <strong>${title}</strong>
+        <small>${status}${date?" • "+safeText(date):""}</small>
+       </div>
+       <div class="activity-amount">${amount}</div>
+      </div>`;
+    }).join("");
+   }
+  }catch(error){
+   console.error("Activity loading error:",error);
+   activityList.innerHTML=
+    '<div class="notice">Activity could not be loaded. Check Firestore permissions and the transactions query index.</div>';
+  }
+
+ }catch(error){
+  console.error("Dashboard loading error:",error);
+  showError("balance","Could not load");
+  showError("totalEarning","Could not load");
+  $("activityList").innerHTML=
+   '<div class="notice">Dashboard data could not be loaded. Please refresh or contact support.</div>';
+ }
+});
+</script>
 </body>
 </html>
