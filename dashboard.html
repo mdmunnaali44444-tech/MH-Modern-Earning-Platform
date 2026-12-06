@@ -4,496 +4,691 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080014">
-<title>MH | Welcome Dashboard</title>
+<meta name="theme-color" content="#05000d">
+<title>MH Modern Earning Platform</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
- --bg:#05000d;--panel:#10051f;--purple:#a855f7;
- --pink:#e879f9;--text:#fff;--muted:#c4b5fd;
- --border:#a855f7;
-}
-body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer;color:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-.app{min-height:100vh;display:flex;gap:14px;padding:12px}
 
-/* SIDEBAR */
-.sidebar{
- width:235px;flex-shrink:0;position:sticky;top:12px;
- height:calc(100vh - 24px);overflow-y:auto;
- padding:15px 11px;border:1px solid var(--purple);
- border-radius:18px;background:linear-gradient(180deg,#19002e,#080014);
+:root{
+ --bg:#05000d;
+ --panel:#10051f;
+ --purple:#a855f7;
+ --pink:#e879f9;
+ --gold:#facc15;
+ --text:#fff;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+button,a{-webkit-tap-highlight-color:transparent}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+.app{
+ width:100%;
+ max-width:1100px;
+ margin:auto;
+ padding:12px;
+}
+
+/* HEADER */
+
+.header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:12px 5px 20px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ min-width:0;
+}
+
+.logo{
+ font-size:40px;
+ font-weight:900;
+ color:var(--gold);
+ text-shadow:0 0 15px #facc15;
+}
+
+.brand-name{
+ font-size:clamp(16px,3vw,27px);
+ font-weight:900;
+ line-height:1.2;
+}
+
+.brand-name span{
+ color:var(--gold);
+}
+
+.tagline{
+ color:#e9d5ff;
+ font-size:11px;
+ margin-top:5px;
+ letter-spacing:1px;
+}
+
+.profile{
+ width:53px;
+ height:53px;
+ flex-shrink:0;
+ border-radius:50%;
+ border:3px solid var(--pink);
+ box-shadow:0 0 17px #d946ef;
+ object-fit:cover;
+ background:#240b45;
+}
+
+/* WELCOME */
+
+.welcome{
+ padding:17px;
+ border:1px solid var(--purple);
+ border-radius:18px;
+ background:
+ radial-gradient(circle at 90% 10%,#7c3aed77,transparent 40%),
+ linear-gradient(130deg,#19002e,#10051f,#240044);
  box-shadow:0 0 20px #a855f733;
 }
-.logo{text-align:center;padding:12px 5px 22px;border-bottom:1px solid #a855f755}
-.logo strong{font-size:27px;color:#facc15;text-shadow:0 0 15px #facc15}
-.logo p{font-size:10px;color:#e9d5ff;margin-top:5px;letter-spacing:1px}
-.nav{margin-top:16px}
-.nav a{
- display:flex;align-items:center;gap:12px;padding:12px 10px;
- margin:4px 0;border-radius:11px;font-size:13px;color:#eee2ff;
- border:1px solid transparent;
-}
-.nav a span{font-size:19px;width:25px;text-align:center}
-.nav a:hover,.nav a.active{
- background:linear-gradient(90deg,#7c3aed,#a855f7);
- box-shadow:0 0 15px #a855f766;
-}
-.nav a.admin{color:#ffe08a;border-color:#b88628}
-.logout-side{color:#fb7185!important}
 
-/* MAIN */
-.main{flex:1;min-width:0}
-.topbar{
- display:flex;align-items:center;justify-content:space-between;gap:10px;
- padding:12px 16px;min-height:70px;
- border:1px solid var(--purple);border-radius:15px;
- background:#10051f;box-shadow:0 0 15px #a855f722;
+.welcome-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
 }
-.top-left{display:flex;align-items:center;gap:12px}
-.topbar h2{font-size:20px}
-.topbar p{font-size:11px;color:var(--muted);margin-top:5px}
-.actions{display:flex;align-items:center;gap:8px}
-.icon-btn{
- border:1px solid var(--purple);background:#2e1065;
- padding:9px 12px;border-radius:10px;font-size:17px;
-}
-.avatar{
- width:42px;height:42px;border-radius:50%;object-fit:cover;
- border:2px solid var(--pink);background:#2e1065;
-}
-#menuToggle{display:none}
 
-/* HERO */
-.hero{
- margin-top:14px;padding:20px;display:flex;align-items:center;
- justify-content:space-between;gap:15px;overflow:hidden;
- border:1px solid var(--pink);border-radius:19px;
- background:radial-gradient(circle at 90% 20%,#7c3aed88,transparent 40%),
- linear-gradient(120deg,#18002e,#30065c,#12001e);
- box-shadow:0 0 20px #a855f744;
+.welcome h2{
+ font-size:clamp(18px,3vw,25px);
+ overflow-wrap:anywhere;
 }
-.hero-left{display:flex;align-items:center;gap:16px;min-width:0}
-.profile-wrap{position:relative;flex-shrink:0}
-.hero-photo{
- width:105px;height:105px;border-radius:50%;object-fit:cover;
- border:3px solid var(--pink);box-shadow:0 0 18px #d946ef;
- background:#2e1065;
-}
-.camera{
- position:absolute;right:-3px;bottom:0;width:35px;height:35px;
- display:grid;place-items:center;border-radius:50%;
- background:#7c3aed;border:2px solid var(--pink);
-}
-.hero h1{font-size:clamp(20px,3vw,32px);overflow-wrap:anywhere}
-.hero h1 span{color:#e879f9}
+
 .status{
- display:inline-block;margin-top:10px;padding:8px 13px;
- border-radius:25px;font-size:12px;font-weight:bold;
- background:#450a0a;border:1px solid #ef4444;color:#fecaca;
+ font-size:11px;
+ padding:7px 12px;
+ border-radius:20px;
+ background:#450a0a;
+ border:1px solid #ef4444;
+ color:#fecaca;
 }
-.status.active{background:#064e3b;border-color:#22c55e;color:#bbf7d0}
-.hero-sub{font-size:12px;color:#e9d5ff;margin-top:10px}
-.site-brand{text-align:right;color:#facc15;font-weight:bold;font-size:13px}
 
-/* MONEY */
-.money-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.status.active{
+ background:#064e3b;
+ border-color:#22c55e;
+ color:#bbf7d0;
+}
+
+/* BALANCE */
+
+.money-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin-top:14px;
+}
+
 .money-card{
- padding:18px;border:1px solid var(--pink);border-radius:16px;
- background:linear-gradient(135deg,#3b0764,#7c3aed);
- box-shadow:0 0 15px #a855f733;min-width:0;
-}
-.money-card.earning{background:linear-gradient(135deg,#4a044e,#6b21a8)}
-.money-card small{font-size:12px;color:#f3e8ff}
-.money-card strong{
- display:block;margin-top:10px;font-size:clamp(21px,3vw,30px);
- color:#facc15;overflow-wrap:anywhere;
+ min-width:0;
+ padding:18px 14px;
+ border-radius:17px;
+ border:2px solid #168bff;
+ background:linear-gradient(135deg,#001b55,#073b9c,#080d35);
+ box-shadow:0 0 17px #008cff77;
 }
 
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.stat{
- min-width:0;padding:14px 12px;border:1px solid var(--purple);
- border-radius:15px;background:linear-gradient(145deg,#241047,#4c1d95);
- box-shadow:0 0 12px #a855f722;
-}
-.stat-icon{font-size:23px}
-.stat small{display:block;color:#e9d5ff;font-size:11px;margin-top:7px}
-.stat strong{display:block;font-size:23px;margin-top:8px;overflow-wrap:anywhere}
-
-/* TASK SUMMARY */
-.section{
- margin-top:14px;padding:16px;border:1px solid var(--purple);
- border-radius:17px;background:linear-gradient(145deg,#160727,#32105b);
- box-shadow:0 0 14px #a855f722;
-}
-.section-title{text-align:center;margin-bottom:14px}
-.section-title h2{font-size:17px;color:#f0abfc}
-.task-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.task-item{text-align:center;padding:12px 5px;border-right:1px solid #a855f766}
-.task-item:last-child{border:0}
-.task-item span{font-size:23px}
-.task-item small{display:block;font-size:11px;color:#e9d5ff;margin-top:6px}
-.task-item strong{display:block;font-size:23px;color:#facc15;margin-top:7px}
-
-/* REFERRAL */
-.referral{
- margin-top:14px;padding:18px;border:1px solid var(--pink);
- border-radius:17px;background:radial-gradient(circle at 90% 20%,#7c3aed,#24003f);
-}
-.referral h2{font-size:18px;color:#facc15}
-.referral p{font-size:12px;color:#f3e8ff;margin-top:7px}
-.generation{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
-.generation span{
- flex:1;text-align:center;padding:10px 5px;border-radius:10px;
- background:#17052d;border:1px solid #a855f7;font-size:12px;
-}
-.generation b{color:#facc15}
-.ref-btn{
- display:inline-block;margin-top:13px;padding:10px 17px;
- border-radius:20px;background:linear-gradient(90deg,#9333ea,#d946ef);
- font-weight:bold;font-size:12px;
+.money-card.earning{
+ border-color:#55f500;
+ background:linear-gradient(135deg,#003b10,#087b0b,#062b12);
+ box-shadow:0 0 17px #39ff1477;
 }
 
-/* MORE MENU */
-.more-panel{
- display:none;position:fixed;inset:0;z-index:50;
- background:#000b;align-items:flex-end;justify-content:center;
+.money-label{
+ font-size:12px;
+ color:#eee;
+ font-weight:bold;
 }
-.more-panel.open{display:flex}
-.more-box{
- width:100%;max-width:600px;max-height:88vh;overflow-y:auto;
- padding:18px;border:1px solid var(--pink);
- border-radius:22px 22px 0 0;
- background:linear-gradient(180deg,#21063c,#080014);
- box-shadow:0 0 30px #a855f766;
-}
-.more-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
-.more-head h2{color:#f0abfc}
-.close-more{background:#3b0764;border:1px solid var(--purple);padding:8px 12px;border-radius:9px}
-.more-profile{
- display:flex;align-items:center;gap:12px;padding:13px;
- border:1px solid var(--purple);border-radius:13px;margin-bottom:13px;
-}
-.more-profile img{width:55px;height:55px;object-fit:cover;border-radius:50%;border:2px solid var(--pink)}
-.more-profile small{display:block;color:#c4b5fd;margin-top:5px}
-.more-links{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.more-links a,.more-links button{
- display:flex;align-items:center;gap:9px;text-align:left;
- padding:13px 10px;border:1px solid #a855f766;border-radius:11px;
- background:#1c0933;font-size:12px;
-}
-.more-links a span{font-size:19px}
-.more-links .admin{color:#facc15}
-.more-links .logout{color:#fb7185}
 
-/* BOTTOM NAV */
-.bottom-nav{display:none}
-.footer{text-align:center;padding:18px 5px;color:#c4b5fd;font-size:11px}
-
-/* RESPONSIVE */
-@media(max-width:900px){
- .sidebar{
-  position:fixed;z-index:60;top:0;bottom:0;left:-270px;
-  width:255px;height:100vh;border-radius:0 17px 17px 0;
-  transition:left .25s;
- }
- .sidebar.open{left:0}
- #menuToggle{display:block}
+.money-value{
+ display:block;
+ margin-top:12px;
+ font-size:clamp(21px,4vw,32px);
+ font-weight:900;
+ color:#ffe500;
+ overflow-wrap:anywhere;
 }
+
+/* ABOUT SITE */
+
+.about{
+ position:relative;
+ overflow:hidden;
+ margin-top:20px;
+ padding:25px 18px;
+ text-align:center;
+ border:1px solid #bd43ff;
+ border-radius:20px;
+ background:
+ radial-gradient(circle at 50% 0%,#7900a966,transparent 65%),
+ linear-gradient(145deg,#130020,#090014,#23003b);
+ box-shadow:0 0 20px #a020ff55;
+}
+
+.about::before,
+.about::after{
+ content:"";
+ position:absolute;
+ width:100px;
+ height:2px;
+ background:linear-gradient(90deg,transparent,#facc15,transparent);
+ top:15px;
+}
+
+.about::before{left:0}
+.about::after{right:0}
+
+.about h2{
+ font-size:clamp(20px,4vw,28px);
+ color:var(--gold);
+ text-shadow:0 0 13px #facc1588;
+ margin-bottom:13px;
+}
+
+.about p{
+ max-width:750px;
+ margin:auto;
+ color:#e9d5ff;
+ font-size:14px;
+ line-height:1.9;
+}
+
+.about strong{
+ color:#fff;
+}
+
+/* OUR FEATURES */
+
+.features-section{
+ margin-top:23px;
+}
+
+.features-heading{
+ text-align:center;
+ margin-bottom:15px;
+}
+
+.features-heading h2{
+ display:inline-block;
+ padding:10px 28px;
+ border:1px solid var(--pink);
+ border-radius:30px;
+ background:linear-gradient(90deg,#3b0764,#8313bd,#3b0764);
+ color:white;
+ font-size:21px;
+ box-shadow:0 0 17px #d946ef88;
+}
+
+.slider-wrap{
+ position:relative;
+ padding:17px 8px;
+ border:2px solid #a020ff;
+ border-radius:20px;
+ background:linear-gradient(145deg,#170027,#080014);
+ box-shadow:0 0 20px #a020ff66;
+}
+
+.feature-track{
+ display:flex;
+ gap:9px;
+ overflow-x:auto;
+ scroll-snap-type:x mandatory;
+ scroll-behavior:smooth;
+ scrollbar-width:none;
+ -webkit-overflow-scrolling:touch;
+}
+
+.feature-track::-webkit-scrollbar{display:none}
+
+.feature{
+ flex:0 0 calc((100% - 36px)/5);
+ min-width:0;
+ min-height:118px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ padding:12px 3px;
+ text-align:center;
+ border-radius:16px;
+ border:2px solid var(--feature-color);
+ background:linear-gradient(145deg,var(--feature-bg),#090014);
+ box-shadow:0 0 12px var(--feature-glow);
+ scroll-snap-align:start;
+ transition:transform .2s;
+}
+
+.feature:active{transform:scale(.96)}
+
+.feature-icon{
+ font-size:clamp(23px,4vw,34px);
+}
+
+.feature-name{
+ font-size:clamp(9px,1.5vw,14px);
+ font-weight:800;
+ line-height:1.25;
+ overflow-wrap:anywhere;
+}
+
+.blue{
+ --feature-color:#00c8ff;
+ --feature-bg:#0646a9;
+ --feature-glow:#00c8ff77;
+}
+
+.green{
+ --feature-color:#45ff00;
+ --feature-bg:#08751a;
+ --feature-glow:#45ff0077;
+}
+
+.gold{
+ --feature-color:#ffb000;
+ --feature-bg:#a52b00;
+ --feature-glow:#ffb00077;
+}
+
+.pink{
+ --feature-color:#ff168b;
+ --feature-bg:#9b004d;
+ --feature-glow:#ff168b77;
+}
+
+.purple{
+ --feature-color:#d000ff;
+ --feature-bg:#520080;
+ --feature-glow:#d000ff77;
+}
+
+.cyan{
+ --feature-color:#00e5ff;
+ --feature-bg:#005b70;
+ --feature-glow:#00e5ff77;
+}
+
+.slider-controls{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-top:13px;
+ gap:10px;
+}
+
+.arrow{
+ width:35px;
+ height:35px;
+ flex-shrink:0;
+ border-radius:50%;
+ border:1px solid var(--gold);
+ background:#260b38;
+ color:var(--gold);
+ font-size:21px;
+}
+
+.dots{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ flex:1;
+}
+
+.dot{
+ width:9px;
+ height:9px;
+ border-radius:50%;
+ background:#65218a;
+ transition:.2s;
+}
+
+.dot.active{
+ background:var(--gold);
+ box-shadow:0 0 10px var(--gold);
+}
+
+/* ADMIN PANEL */
+
+.admin-panel{
+ display:none;
+ margin-top:22px;
+ padding:19px 15px;
+ border:2px solid var(--gold);
+ border-radius:18px;
+ background:linear-gradient(110deg,#180d00,#4a2900,#100800);
+ box-shadow:0 0 22px #facc1566;
+}
+
+.admin-panel.show{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.admin-left{
+ display:flex;
+ align-items:center;
+ gap:13px;
+}
+
+.admin-icon{
+ font-size:37px;
+ color:var(--gold);
+}
+
+.admin-title{
+ color:var(--gold);
+ font-size:clamp(18px,4vw,27px);
+ font-weight:900;
+}
+
+.admin-sub{
+ font-size:11px;
+ color:#fff0b5;
+ margin-top:6px;
+}
+
+.admin-arrow{
+ font-size:27px;
+ color:var(--gold);
+}
+
+/* FOOTER */
+
+.footer{
+ text-align:center;
+ margin-top:25px;
+ padding:15px 5px;
+ color:#d8b4fe;
+ font-size:12px;
+ border-top:1px solid #a855f744;
+}
+
+/* MOBILE */
+
 @media(max-width:600px){
- .app{padding:6px;display:block}
- .topbar{padding:9px 10px;min-height:60px}
- .topbar h2{font-size:15px}
- .topbar p{font-size:10px}
- .actions{gap:5px}
- .icon-btn{padding:7px 9px}
- .avatar{width:35px;height:35px}
- .hero{padding:14px 11px;min-height:145px}
- .hero-left{gap:10px}
- .hero-photo{width:78px;height:78px}
- .hero h1{font-size:19px}
- .hero-sub{font-size:10px}
- .status{font-size:10px;padding:7px 9px}
- .camera{width:28px;height:28px;font-size:13px}
- .site-brand{display:none}
+
+ .app{padding:9px}
+
+ .header{padding:9px 3px 15px}
+
+ .logo{font-size:33px}
+
+ .profile{
+  width:43px;
+  height:43px;
+ }
+
+ .welcome{padding:14px}
+
  .money-grid{gap:8px}
- .money-card{padding:13px 10px}
- .money-card small{font-size:10px}
- .money-card strong{font-size:19px}
- .stats{gap:7px}
- .stat{padding:10px 7px}
- .stat strong{font-size:19px}
- .stat small{font-size:10px}
- .task-summary{gap:0}
- .task-item{padding:10px 3px}
- .task-item small{font-size:9px}
- .task-item strong{font-size:20px}
- .section{padding:12px}
- .referral{padding:14px}
- .bottom-nav{
-  display:flex;position:fixed;z-index:40;bottom:7px;left:6px;right:6px;
-  justify-content:space-around;align-items:center;gap:2px;
-  padding:7px 3px calc(7px + env(safe-area-inset-bottom));
-  border:1px solid var(--pink);border-radius:19px;
-  background:#10051fee;backdrop-filter:blur(15px);
-  box-shadow:0 0 20px #a855f766;
+
+ .money-card{
+  padding:14px 9px;
+  border-radius:14px;
  }
- .bottom-nav a,.bottom-nav button{
-  flex:1;min-width:0;border:0;background:none;text-align:center;
-  font-size:9px;color:#eee2ff;padding:5px 1px;
+
+ .money-label{font-size:10px}
+
+ .money-value{font-size:clamp(18px,5vw,23px)}
+
+ .about{
+  padding:23px 13px;
+  margin-top:16px;
  }
- .bottom-nav span{display:block;font-size:19px;margin-bottom:4px}
- .bottom-nav .selected{color:#f0abfc;text-shadow:0 0 10px #e879f9}
- .main{padding-bottom:95px}
- .footer{padding-bottom:20px}
+
+ .about p{
+  font-size:12px;
+  line-height:1.8;
+ }
+
+ .features-heading h2{
+  font-size:18px;
+  padding:9px 23px;
+ }
+
+ .slider-wrap{padding:13px 6px}
+
+ .feature-track{gap:6px}
+
+ .feature{
+  flex:0 0 calc((100% - 24px)/5);
+  min-height:92px;
+  padding:8px 2px;
+  gap:7px;
+  border-radius:12px;
+ }
+
+ .feature-icon{font-size:23px}
+
+ .feature-name{font-size:9px}
+
+ .arrow{
+  width:29px;
+  height:29px;
+  font-size:17px;
+ }
+
+ .admin-panel{padding:15px 11px}
+
+ .admin-icon{font-size:29px}
+
+ .footer{font-size:10px}
+}
+
+@media(max-width:350px){
+ .feature-name{font-size:8px}
+ .feature{min-height:85px}
 }
 </style>
 </head>
 
 <body>
+
 <div class="app">
 
-<!-- DESKTOP SIDEBAR -->
-<aside class="sidebar" id="sidebar">
- <div class="logo">
-  <strong>👑 MH</strong>
-  <p>MODERN EARNING PLATFORM</p>
- </div>
- <nav class="nav">
-  <a class="active" href="dashboard.html"><span>🏠</span>Dashboard</a>
-  <a href="tasks.html"><span>📋</span>Tasks</a>
-  <a href="balance.html"><span>👛</span>Balance</a>
-  <a href="withdraw.html"><span>💸</span>Withdraw</a>
-  <a href="transactions.html"><span>🔄</span>Transactions</a>
-  <a href="referral.html"><span>👥</span>Referral</a>
-  <a href="notifications.html"><span>🔔</span>Notifications</a>
-  <a href="profile.html"><span>👤</span>Profile</a>
-  <a href="security.html"><span>🛡️</span>Security</a>
-  <a href="support.html"><span>🎧</span>Support</a>
-  <a href="terms.html"><span>📄</span>Terms & Conditions</a>
-  <a href="privacy.html"><span>🔐</span>Privacy Policy</a>
-  <a href="contact.html"><span>✉️</span>Contact Us</a>
-  <a class="admin" id="sideAdmin" href="admin.html" hidden>
-   <span>⚙️</span>Admin Panel
-  </a>
-  <a class="logout-side" href="#" id="sideLogout"><span>🚪</span>Logout</a>
- </nav>
-</aside>
+<!-- HEADER -->
 
-<main class="main">
-
-<header class="topbar">
- <div class="top-left">
-  <button class="icon-btn" id="menuToggle" aria-label="Open menu">☰</button>
+<header class="header">
+ <div class="brand">
+  <div class="logo">👑 MH</div>
   <div>
-   <h2>Welcome Dashboard</h2>
-   <p id="headerName">Welcome to MH</p>
+   <div class="brand-name">
+    MH Modern<br><span>Earning Platform</span>
+   </div>
+   <div class="tagline">EARN MORE • GROW MORE</div>
   </div>
  </div>
- <div class="actions">
-  <a class="icon-btn" href="notifications.html">🔔</a>
-  <a href="profile.html"><img class="avatar" id="headerPhoto" alt="Profile photo" src=""></a>
- </div>
+
+ <img class="profile" id="headerPhoto" alt="Profile">
 </header>
 
-<!-- MEMBER PROFILE -->
-<section class="hero">
- <div class="hero-left">
-  <div class="profile-wrap">
-   <img class="hero-photo" id="heroPhoto" alt="Member profile" src="">
-   <div class="camera">📷</div>
-  </div>
-  <div>
-   <h1 id="welcomeName">Welcome, Member</h1>
-   <div class="status" id="accountStatus">Checking account...</div>
-   <p class="hero-sub">Grow More • Earn More • With MH</p>
-  </div>
+<!-- WELCOME -->
+
+<section class="welcome">
+ <div class="welcome-top">
+  <h2 id="welcomeName">Welcome, Member</h2>
+  <div class="status" id="accountStatus">Checking...</div>
  </div>
- <div class="site-brand">👑 MH<br>Modern Earning Platform</div>
 </section>
 
-<!-- MEMBER BALANCE -->
+<!-- BALANCE -->
+
 <section class="money-grid">
+
  <div class="money-card">
-  <small>👛 YOUR BALANCE</small>
-  <strong id="balance">Loading...</strong>
+  <div class="money-label">👛 YOUR BALANCE</div>
+  <strong class="money-value" id="balance">৳0.00</strong>
  </div>
+
  <div class="money-card earning">
-  <small>🏆 TOTAL EARNING</small>
-  <strong id="totalEarning">Loading...</strong>
+  <div class="money-label">🏆 TOTAL EARNING</div>
+  <strong class="money-value" id="totalEarning">৳0.00</strong>
+ </div>
+
+</section>
+
+<!-- ABOUT MH -->
+
+<section class="about">
+ <h2>✨ Welcome to MH ✨</h2>
+
+ <p>
+  Welcome to <strong>MH Modern Earning Platform</strong> —
+  a modern platform built to create opportunities and help
+  members grow through their activities.
+  <br><br>
+  <strong>Work Smart • Stay Connected • Grow Together</strong>
+  <br>
+  Your journey towards new opportunities starts here.
+ </p>
+</section>
+
+<!-- OUR FEATURES -->
+
+<section class="features-section">
+
+ <div class="features-heading">
+  <h2>✦ Our Features ✦</h2>
+ </div>
+
+ <div class="slider-wrap">
+
+  <div class="feature-track" id="featureTrack">
+
+   <a class="feature blue" href="dashboard.html">
+    <span class="feature-icon">🏠</span>
+    <span class="feature-name">Dashboard</span>
+   </a>
+
+   <a class="feature green" href="tasks.html">
+    <span class="feature-icon">📋</span>
+    <span class="feature-name">Tasks</span>
+   </a>
+
+   <a class="feature gold" href="balance.html">
+    <span class="feature-icon">👛</span>
+    <span class="feature-name">Balance</span>
+   </a>
+
+   <a class="feature pink" href="withdraw.html">
+    <span class="feature-icon">💸</span>
+    <span class="feature-name">Withdraw</span>
+   </a>
+
+   <a class="feature purple" href="profile.html">
+    <span class="feature-icon">👤</span>
+    <span class="feature-name">My Profile</span>
+   </a>
+
+   <a class="feature green" href="referral.html">
+    <span class="feature-icon">👥</span>
+    <span class="feature-name">Refer</span>
+   </a>
+
+   <a class="feature blue" href="transactions.html">
+    <span class="feature-icon">🔄</span>
+    <span class="feature-name">Transaction</span>
+   </a>
+
+   <a class="feature purple" href="notifications.html">
+    <span class="feature-icon">🔔</span>
+    <span class="feature-name">Notification</span>
+   </a>
+
+   <a class="feature gold" href="security.html">
+    <span class="feature-icon">🛡️</span>
+    <span class="feature-name">Security</span>
+   </a>
+
+   <a class="feature cyan" href="support.html">
+    <span class="feature-icon">🎧</span>
+    <span class="feature-name">Support</span>
+   </a>
+
+   <a class="feature green" href="privacy.html">
+    <span class="feature-icon">📄</span>
+    <span class="feature-name">Privacy Policy</span>
+   </a>
+
+  </div>
+
+  <div class="slider-controls">
+   <button class="arrow" id="prevFeature" aria-label="Previous features">❮</button>
+
+   <div class="dots" id="featureDots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+   </div>
+
+   <button class="arrow" id="nextFeature" aria-label="Next features">❯</button>
+  </div>
+
  </div>
 </section>
 
-<!-- SITE STATISTICS -->
-<section class="stats">
- <div class="stat">
-  <span class="stat-icon">👥</span>
-  <small>Total Members</small>
-  <strong id="totalMembers">...</strong>
- </div>
- <div class="stat">
-  <span class="stat-icon">🟢</span>
-  <small>Active Members</small>
-  <strong id="activeMembers">...</strong>
- </div>
- <div class="stat">
-  <span class="stat-icon">📋</span>
-  <small>Available Tasks</small>
-  <strong id="availableTasks">...</strong>
- </div>
- <div class="stat">
-  <span class="stat-icon">💰</span>
-  <small>Total Site Earning</small>
-  <strong id="totalSiteEarning">...</strong>
- </div>
- <div class="stat">
-  <span class="stat-icon">👨‍👩‍👧</span>
-  <small>Total Referrals</small>
-  <strong id="totalReferrals">...</strong>
- </div>
- <div class="stat">
-  <span class="stat-icon">📈</span>
-  <small>Your Referrals</small>
-  <strong id="myReferrals">...</strong>
- </div>
-</section>
+<!-- ADMIN ONLY -->
 
-<!-- TASK SUMMARY -->
-<section class="section">
- <div class="section-title">
-  <h2>👑 Your Tasks Summary</h2>
- </div>
- <div class="task-summary">
-  <div class="task-item">
-   <span>✅</span>
-   <small>Total Completed</small>
-   <strong id="tasksCompleted">0</strong>
-  </div>
-  <div class="task-item">
-   <span>📅</span>
-   <small>Today's Tasks</small>
-   <strong id="tasksToday">0</strong>
-  </div>
-  <div class="task-item">
-   <span>🗓️</span>
-   <small>Yesterday's Tasks</small>
-   <strong id="tasksYesterday">0</strong>
+<section class="admin-panel" id="adminPanel">
+ <div class="admin-left">
+  <div class="admin-icon">👑</div>
+  <div>
+   <div class="admin-title">Admin Panel</div>
+   <div class="admin-sub">Only for Admin</div>
   </div>
  </div>
- <div class="task-summary" style="margin-top:10px">
-  <div class="task-item">
-   <span>💵</span>
-   <small>Today's Task Income</small>
-   <strong id="incomeToday">৳0</strong>
-  </div>
-  <div class="task-item">
-   <span>💰</span>
-   <small>Yesterday's Income</small>
-   <strong id="incomeYesterday">৳0</strong>
-  </div>
-  <div class="task-item">
-   <span>🏆</span>
-   <small>Lifetime Earning</small>
-   <strong id="summaryLifetime">৳0</strong>
-  </div>
- </div>
-</section>
 
-<!-- REFERRAL BONUS -->
-<section class="referral">
- <h2>🎁 Referral Bonus</h2>
- <p>Invite your friends and earn according to the MH referral program.</p>
- <div class="generation">
-  <span>1st Gen: <b>৳10</b></span>
-  <span>2nd Gen: <b>৳5</b></span>
-  <span>3rd Gen: <b>৳2</b></span>
- </div>
- <a class="ref-btn" href="referral.html">Invite Friends →</a>
+ <a href="admin.html" class="admin-arrow" aria-label="Open Admin Panel">➜</a>
 </section>
 
 <footer class="footer">
- © 2026 MH Modern Earning Platform | All Rights Reserved ❤️
+ © 2026 MH Modern Earning Platform
+ <br>
+ Earn More • Grow More ❤️
 </footer>
-</main>
+
 </div>
-
-<!-- MOBILE BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
- <a class="selected" href="dashboard.html"><span>🏠</span>Dashboard</a>
- <a href="tasks.html"><span>📋</span>Tasks</a>
- <a href="balance.html"><span>👛</span>Balance</a>
- <a href="referral.html"><span>👥</span>Referral</a>
- <a href="notifications.html"><span>🔔</span>Notifications</a>
- <a href="profile.html"><span>👤</span>Profile</a>
- <button id="moreButton"><span>•••</span>More</button>
-</nav>
-
-<!-- MORE MENU -->
-<div class="more-panel" id="morePanel">
- <div class="more-box">
-  <div class="more-head">
-   <h2>More Options</h2>
-   <button class="close-more" id="closeMore">✕</button>
-  </div>
-  <div class="more-profile">
-   <img id="morePhoto" alt="Profile photo" src="">
-   <div>
-    <strong id="moreName">Member</strong>
-    <small id="moreStatus">MH Member</small>
-   </div>
-  </div>
-  <div class="more-links">
-   <a href="profile.html"><span>👤</span>Profile</a>
-   <a href="security.html"><span>🛡️</span>Security</a>
-   <a href="transactions.html"><span>🔄</span>Transactions</a>
-   <a href="referral.html"><span>👥</span>Referral</a>
-   <a href="notifications.html"><span>🔔</span>Notifications</a>
-   <a href="support.html"><span>🎧</span>Support</a>
-   <a href="terms.html"><span>📄</span>Terms & Conditions</a>
-   <a href="privacy.html"><span>🔐</span>Privacy Policy</a>
-   <a href="contact.html"><span>✉️</span>Contact Us</a>
-   <a class="admin" id="moreAdmin" href="admin.html" hidden><span>⚙️</span>Admin Panel</a>
-   <button class="logout" id="moreLogout"><span>🚪</span>Logout</button>
-  </div>
- </div>
-</div>
-
-<script>
-const sidebar=document.getElementById("sidebar");
-const morePanel=document.getElementById("morePanel");
-
-document.getElementById("menuToggle").addEventListener("click",()=>{
- sidebar.classList.toggle("open");
-});
-document.getElementById("moreButton").addEventListener("click",()=>{
- morePanel.classList.add("open");
-});
-document.getElementById("closeMore").addEventListener("click",()=>{
- morePanel.classList.remove("open");
-});
-morePanel.addEventListener("click",e=>{
- if(e.target===morePanel)morePanel.classList.remove("open");
-});
-document.addEventListener("click",e=>{
- if(window.innerWidth<=900 && sidebar.classList.contains("open")
- && !e.target.closest("#sidebar") && !e.target.closest("#menuToggle")){
-  sidebar.classList.remove("open");
- }
-});
-</script>
 
 <script type="module">
-import {initializeApp}
- from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import {getAuth,onAuthStateChanged,signOut}
- from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 import {
- getFirestore,doc,getDoc,collection,query,where,getDocs
+ initializeApp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+ getAuth,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
 
 const firebaseConfig={
  apiKey:"AIzaSyBEeIVyP44rJE8QkmumMNWj8CeKlAjr9hg",
@@ -508,206 +703,158 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
+
 const $=id=>document.getElementById(id);
 
 const money=value=>{
  const n=Number(value);
  return "৳"+(Number.isFinite(n)?n:0).toLocaleString("en-BD",{
-  minimumFractionDigits:2,maximumFractionDigits:2
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
  });
 };
-const number=value=>{
- const n=Number(value);
- return Number.isFinite(n)?n.toLocaleString("en-BD"):"0";
-};
-const set=(id,value)=>{
- if($(id))$(id).textContent=value;
-};
+
 const photoFallback="data:image/svg+xml,"+encodeURIComponent(
  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#35105e"/><circle cx="50" cy="36" r="20" fill="#c4b5fd"/><path d="M12 100c2-27 17-39 38-39s36 12 38 39" fill="#c4b5fd"/></svg>'
 );
 
-function getDate(value){
- if(!value)return null;
- const d=value.toDate?value.toDate():new Date(value);
- return Number.isNaN(d.getTime())?null:d;
-}
-function sameDay(a,b){
- return a.getFullYear()===b.getFullYear() &&
- a.getMonth()===b.getMonth() &&
- a.getDate()===b.getDate();
-}
-function taskTransaction(data){
- const text=[
-  data.type,data.category,data.source,data.description
- ].join(" ").toLowerCase();
- return text.includes("task");
-}
-function isCompleted(data){
- const status=String(data.status||"").toLowerCase();
- return !status || ["completed","complete","approved","success","successful"].includes(status);
-}
-function showAdmin(){
- $("sideAdmin").hidden=false;
- $("moreAdmin").hidden=false;
-}
-async function logout(){
- try{
-  await signOut(auth);
-  window.location.replace("login.html");
- }catch(e){
-  console.error(e);
-  alert("Logout failed. Please try again.");
- }
-}
-$("sideLogout").addEventListener("click",e=>{
- e.preventDefault();logout();
-});
-$("moreLogout").addEventListener("click",logout);
+
+// FIREBASE MEMBER DATA
 
 onAuthStateChanged(auth,async user=>{
+
  if(!user){
   window.location.replace("login.html");
   return;
  }
 
  try{
-  // MEMBER PROFILE
+
   const userSnap=await getDoc(doc(db,"users",user.uid));
+
   if(!userSnap.exists()){
-   alert("Your member account was not found.");
+   alert("Member account not found.");
    return;
   }
 
   const u=userSnap.data();
-  const name=u.displayName||u.name||u.fullName||user.displayName||"Member";
-  const photo=u.photoURL||u.photoUrl||u.profilePhoto||
-              u.profileImage||u.photoURL||user.photoURL||"";
 
-  set("headerName","Welcome, "+name);
-  set("welcomeName","Welcome, "+name);
-  set("moreName",name);
+  // MEMBER NAME
 
-  ["headerPhoto","heroPhoto","morePhoto"].forEach(id=>{
-   $(id).src=photo||photoFallback;
-   $(id).onerror=()=>{$(id).src=photoFallback};
-  });
+  const name=
+   u.displayName||
+   u.name||
+   u.fullName||
+   user.displayName||
+   "Member";
+
+  $("welcomeName").textContent="Welcome, "+name;
+
+  // PROFILE PHOTO
+
+  const photo=
+   u.photoURL||
+   u.photoUrl||
+   u.profilePhoto||
+   u.profileImage||
+   user.photoURL||
+   photoFallback;
+
+  $("headerPhoto").src=photo;
+
+  $("headerPhoto").onerror=()=>{
+   $("headerPhoto").src=photoFallback;
+  };
+
+  // ACCOUNT STATUS
 
   const status=String(u.status||"inactive").toLowerCase();
-  const statusEl=$("accountStatus");
-  statusEl.textContent="Account Status: "+status.toUpperCase();
-  if(status==="active")statusEl.classList.add("active");
-  set("moreStatus","Account Status: "+status.toUpperCase());
 
-  // MEMBER MONEY
+  const statusElement=$("accountStatus");
+
+  statusElement.textContent="Account: "+status.toUpperCase();
+
+  if(status==="active"){
+   statusElement.classList.add("active");
+  }
+
+  // BALANCE
+
   const balance=Number(u.balance??0);
-  const lifetime=Number(u.totalEarning??u.totalEarned??0);
-  set("balance",money(balance));
-  set("totalEarning",money(lifetime));
-  set("summaryLifetime",money(lifetime));
 
-  // ADMIN VISIBILITY - UI ONLY.
-  // admin.html and Firestore Rules must independently enforce admin access.
+  const lifetime=Number(
+   u.totalEarning??u.totalEarned??0
+  );
+
+  $("balance").textContent=money(balance);
+
+  $("totalEarning").textContent=money(lifetime);
+
+  // ADMIN VISIBILITY
+  // Admin page and Firestore Rules must also enforce access.
+
   const role=String(u.role||"").toLowerCase();
-  if(role==="admin")showAdmin();
 
-  // PUBLIC SITE STATISTICS
-  try{
-   const statsSnap=await getDoc(doc(db,"publicStats","dashboard"));
-   if(statsSnap.exists()){
-    const s=statsSnap.data();
-    set("totalMembers",number(s.totalMembers??0));
-    set("activeMembers",number(s.activeMembers??0));
-    set("totalSiteEarning",money(s.totalSiteEarning??0));
-    set("totalReferrals",number(s.totalReferral??s.totalReferrals??0));
-   }else{
-    ["totalMembers","activeMembers","totalReferrals"].forEach(id=>set(id,"0"));
-    set("totalSiteEarning","Not available");
-   }
-  }catch(e){
-   console.error("Public statistics:",e);
-   ["totalMembers","activeMembers","totalReferrals","totalSiteEarning"]
-    .forEach(id=>set(id,"Unavailable"));
-  }
-
-  // MEMBER REFERRAL COUNT
-  set("myReferrals",number(
-   u.totalReferrals??u.referralCount??u.referredUsersCount??0
-  ));
-
-  // AVAILABLE TASKS
-  try{
-   const tasksSnap=await getDocs(query(
-    collection(db,"tasks"),where("enabled","==",true)
-   ));
-   set("availableTasks",number(tasksSnap.size));
-  }catch(e){
-   console.error("Tasks count:",e);
-   set("availableTasks","Unavailable");
-  }
-
-  // MEMBER TASK SUMMARY AND TASK INCOME
-  try{
-   // Transactions in this project use uid, not userId.
-   const txSnap=await getDocs(query(
-    collection(db,"transactions"),where("uid","==",user.uid)
-   ));
-
-   const records=txSnap.docs.map(d=>d.data());
-   const taskRecords=records.filter(d=>taskTransaction(d)&&isCompleted(d));
-
-   const now=new Date();
-   const yesterday=new Date(now);
-   yesterday.setDate(now.getDate()-1);
-
-   let todayCount=0,yesterdayCount=0;
-   let todayIncome=0,yesterdayIncome=0;
-
-   taskRecords.forEach(d=>{
-    const date=getDate(d.createdAt||d.timestamp);
-    if(!date)return;
-    const amount=Number(d.amount??0);
-    if(sameDay(date,now)){
-     todayCount++;
-     todayIncome+=amount;
-    }else if(sameDay(date,yesterday)){
-     yesterdayCount++;
-     yesterdayIncome+=amount;
-    }
-   });
-
-   const totalCount=Number(
-    u.tasksCompleted??u.totalTasksCompleted??taskRecords.length
-   );
-
-   set("tasksCompleted",number(totalCount));
-   set("tasksToday",number(
-    u.tasksCompletedToday??todayCount
-   ));
-   set("tasksYesterday",number(
-    u.tasksCompletedYesterday??yesterdayCount
-   ));
-   set("incomeToday",money(
-    u.taskIncomeToday??todayIncome
-   ));
-   set("incomeYesterday",money(
-    u.taskIncomeYesterday??yesterdayIncome
-   ));
-
-  }catch(e){
-   console.error("Task summary:",e);
-   set("tasksCompleted",number(u.tasksCompleted??u.totalTasksCompleted??0));
-   set("tasksToday",number(u.tasksCompletedToday??0));
-   set("tasksYesterday",number(u.tasksCompletedYesterday??0));
-   set("incomeToday",money(u.taskIncomeToday??0));
-   set("incomeYesterday",money(u.taskIncomeYesterday??0));
+  if(role==="admin"){
+   $("adminPanel").classList.add("show");
   }
 
  }catch(error){
+
   console.error("Dashboard error:",error);
-  alert("Dashboard data could not be loaded. Please refresh the page.");
+
+  alert("Dashboard data could not be loaded. Please refresh.");
+
  }
+
 });
+
+
+// FEATURE SLIDER
+
+const track=$("featureTrack");
+const dots=[...document.querySelectorAll(".dot")];
+
+function updateDots(){
+
+ const max=track.scrollWidth-track.clientWidth;
+
+ const progress=max>0?track.scrollLeft/max:0;
+
+ const active=Math.min(
+  dots.length-1,
+  Math.round(progress*(dots.length-1))
+ );
+
+ dots.forEach((dot,index)=>{
+  dot.classList.toggle("active",index===active);
+ });
+
+}
+
+$("nextFeature").addEventListener("click",()=>{
+
+ track.scrollBy({
+  left:track.clientWidth,
+  behavior:"smooth"
+ });
+
+});
+
+$("prevFeature").addEventListener("click",()=>{
+
+ track.scrollBy({
+  left:-track.clientWidth,
+  behavior:"smooth"
+ });
+
+});
+
+track.addEventListener("scroll",updateDots);
+
+window.addEventListener("resize",updateDots);
+
 </script>
+
 </body>
 </html>
