@@ -483,26 +483,24 @@ onAuthStateChanged(auth,async user=>{
   if(String(userData.role || "").toLowerCase() === "admin"){
   $("adminLink").style.display="flex";
 }
+// Automatic member statistics
+try {
+  const usersSnap = await getDocs(collection(db, "users"));
 
-  // Public aggregate statistics: one public document
-  try{
-   const statsSnap=await getDoc(doc(db,"publicStats","dashboard"));
+  const totalMembers = usersSnap.size;
 
-   if(statsSnap.exists()){
-    const stats=statsSnap.data();
-    $("totalMembers").textContent=number(stats.totalMembers??0);
-    $("activeMembers").textContent=number(stats.activeMembers??0);
-    $("totalSiteEarning").textContent=money(stats.totalSiteEarning??0);
-    $("totalTasks").textContent=number(stats.totalTasks??0);
-   }else{
-    ["totalMembers","activeMembers","totalSiteEarning","totalTasks"]
-     .forEach(id=>showError(id,"Not set"));
-   }
-  }catch(error){
-   console.error("Public statistics error:",error);
-   ["totalMembers","activeMembers","totalSiteEarning","totalTasks"]
-    .forEach(id=>showError(id,"Unavailable"));
-  }
+  const activeMembers = usersSnap.docs.filter(doc => {
+    return String(doc.data().status || "").toLowerCase() === "active";
+  }).length;
+
+  $("totalMembers").textContent = totalMembers;
+  $("activeMembers").textContent = activeMembers;
+
+} catch(error) {
+  console.error("Member statistics error:", error);
+  showError("totalMembers", "Unavailable");
+  showError("activeMembers", "Unavailable");
+}
 
   // Recent transactions belonging to the signed-in member only
   const activityList=$("activityList");
