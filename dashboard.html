@@ -10,521 +10,257 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 
-:root{
- --bg:#05000d;
- --purple:#a855f7;
- --pink:#e879f9;
- --gold:#facc15;
- --white:#fff;
-}
-
 body{
- background:var(--bg);
- color:var(--white);
+ background:#050008;
+ color:white;
  font-family:Arial,"Noto Sans Bengali",sans-serif;
  min-height:100vh;
- overflow-x:hidden;
- padding-bottom:105px;
+ padding:12px 8px 25px;
 }
 
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-button,a{-webkit-tap-highlight-color:transparent}
-
-.app{
+.dashboard{
+ position:relative;
  width:100%;
- max-width:750px;
+ max-width:650px;
+ aspect-ratio:2/3;
  margin:auto;
- padding:12px;
+ overflow:hidden;
+ background:#080014;
+ border-radius:12px;
+ box-shadow:0 0 30px #a020ff99;
 }
 
-/* HEADER */
-
-.header{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:15px;
+.design-image{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:fill;
 }
 
-.brand{
- display:flex;
- align-items:center;
- gap:10px;
- min-width:0;
-}
+/* Profile photo */
 
-.logo{
- font-size:clamp(35px,9vw,55px);
- font-weight:900;
- color:var(--gold);
- text-shadow:0 0 17px #facc15;
-}
-
-.brand-name{
- font-size:clamp(16px,4vw,25px);
- font-weight:900;
- line-height:1.2;
-}
-
-.brand-name span{color:var(--gold)}
-
-.tagline{
- font-size:10px;
- color:#e9d5ff;
- margin-top:5px;
- letter-spacing:1px;
-}
-
-.header-right{
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:8px;
-}
-
-.profile{
- width:53px;
- height:53px;
+.live-photo{
+ position:absolute;
+ top:1.2%;
+ right:6.5%;
+ width:19%;
+ aspect-ratio:1;
  border-radius:50%;
- border:3px solid var(--pink);
- box-shadow:0 0 16px #d946ef;
  object-fit:cover;
- background:#240b45;
+ border:3px solid #ec42ff;
+ box-shadow:0 0 18px #e000ff;
+ z-index:3;
 }
+
+/* Language */
 
 .language{
+ position:absolute;
+ z-index:5;
+ top:16.1%;
+ right:3%;
+ width:37%;
+ height:4.8%;
  display:flex;
- border:1px solid var(--pink);
- border-radius:25px;
+ border:2px solid #e72bff;
+ border-radius:30px;
  overflow:hidden;
- background:#160023;
- box-shadow:0 0 12px #a855f755;
+ background:#17002d;
+ box-shadow:0 0 15px #d000ff;
 }
 
 .language button{
+ flex:1;
  border:0;
- padding:7px 11px;
  color:white;
  background:transparent;
- font-size:12px;
+ font-size:clamp(9px,2.5vw,15px);
  font-weight:bold;
 }
 
 .language button.active{
- background:linear-gradient(120deg,#7e22ce,#c026d3);
- color:#fff;
+ background:linear-gradient(120deg,#9d00ff,#e000c9);
 }
 
-/* WELCOME */
+/* Welcome name */
 
-.welcome{
- padding:16px;
- border:1px solid var(--purple);
- border-radius:18px;
- background:linear-gradient(120deg,#19002e,#30005a,#10051f);
- box-shadow:0 0 18px #a855f755;
-}
-
-.welcome-row{
+.live-name{
+ position:absolute;
+ z-index:4;
+ top:21.1%;
+ left:15%;
+ width:51%;
+ height:6.2%;
  display:flex;
  align-items:center;
- justify-content:space-between;
- gap:10px;
-}
-
-.welcome h2{
- font-size:clamp(17px,4vw,24px);
- overflow-wrap:anywhere;
-}
-
-.status{
- padding:7px 11px;
- border-radius:25px;
- font-size:11px;
- font-weight:bold;
- color:#fecaca;
- background:#450a0a;
- border:1px solid #ef4444;
- white-space:nowrap;
-}
-
-.status.active{
- color:#bbf7d0;
- background:#064e3b;
- border-color:#22c55e;
-}
-
-/* BALANCE */
-
-.money-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:11px;
- margin-top:14px;
-}
-
-.money-card{
- min-width:0;
- padding:17px 12px;
- border-radius:17px;
- border:2px solid #00c8ff;
- background:linear-gradient(140deg,#001b55,#073b9c,#080d35);
- box-shadow:0 0 17px #008cff77;
-}
-
-.money-card.earning{
- border-color:#55f500;
- background:linear-gradient(140deg,#003b10,#087b0b,#062b12);
- box-shadow:0 0 17px #39ff1477;
-}
-
-.money-label{
- font-size:clamp(10px,2.8vw,14px);
- font-weight:bold;
- color:#eee;
-}
-
-.money-value{
- display:block;
- margin-top:12px;
- font-size:clamp(20px,5vw,34px);
- font-weight:900;
- color:#ffe500;
- overflow-wrap:anywhere;
-}
-
-/* ABOUT MH */
-
-.about{
- position:relative;
+ padding:0 5px;
  overflow:hidden;
- margin-top:22px;
- padding:25px 17px;
- border:2px solid #bd43ff;
- border-radius:23px;
- background:
- radial-gradient(circle at 50% 0%,#7900a966,transparent 65%),
- linear-gradient(145deg,#130020,#090014,#23003b);
- box-shadow:0 0 22px #a020ff66;
- text-align:center;
-}
-
-.about h2{
- display:inline-block;
- padding:9px 28px;
- margin-bottom:18px;
- border:1px solid var(--pink);
- border-radius:30px;
- background:linear-gradient(90deg,#3b0764,#8313bd,#3b0764);
+ background:rgba(24,0,54,.97);
  color:white;
- font-size:clamp(21px,5vw,29px);
- box-shadow:0 0 17px #d946ef88;
-}
-
-.about-logo{
- font-size:clamp(48px,12vw,75px);
- color:var(--gold);
- text-shadow:0 0 20px #facc15;
- margin-bottom:8px;
-}
-
-.about p{
- font-size:clamp(14px,3.6vw,18px);
- line-height:1.9;
- color:#f3e8ff;
-}
-
-.about strong{color:#ffe500}
-
-.about-slogan{
- display:inline-block;
- margin-top:19px;
- padding:10px 17px;
- border:1px solid var(--gold);
- border-radius:30px;
- background:#180b24;
- color:var(--gold);
- font-size:clamp(12px,3vw,16px);
- font-weight:bold;
-}
-
-/* ADMIN ONLY */
-
-.admin-panel{
- display:none;
- margin-top:20px;
- padding:19px 15px;
- border:2px solid var(--gold);
- border-radius:18px;
- background:linear-gradient(110deg,#180d00,#4a2900,#100800);
- box-shadow:0 0 22px #facc1566;
- align-items:center;
- justify-content:space-between;
- gap:10px;
-}
-
-.admin-panel.show{display:flex}
-
-.admin-left{
- display:flex;
- align-items:center;
- gap:13px;
-}
-
-.admin-icon{
- font-size:38px;
- color:var(--gold);
-}
-
-.admin-title{
- color:var(--gold);
- font-size:clamp(19px,5vw,27px);
+ font-size:clamp(11px,3.3vw,21px);
  font-weight:900;
+ line-height:1.25;
 }
 
-.admin-sub{
- font-size:12px;
- color:#fff0b5;
- margin-top:5px;
-}
+/* Status */
 
-.admin-arrow{
+.live-status{
+ position:absolute;
+ z-index:4;
+ top:21.7%;
+ right:3.5%;
+ width:29%;
+ height:4.8%;
  display:flex;
  align-items:center;
  justify-content:center;
- width:43px;
- height:43px;
- border-radius:50%;
- background:var(--gold);
- color:#160b00;
- font-size:25px;
+ border:2px solid #13f77a;
+ border-radius:30px;
+ background:#003b20;
+ color:#8cffb8;
+ font-size:clamp(8px,2.4vw,14px);
  font-weight:bold;
-}
-
-/* FOOTER */
-
-.footer{
  text-align:center;
- margin-top:23px;
- padding:15px 5px;
- color:#d8b4fe;
- font-size:11px;
- border-top:1px solid #a855f744;
 }
 
-/* BOTTOM NAVIGATION */
+/* Live balance values */
+
+.live-balance,
+.live-total{
+ position:absolute;
+ z-index:4;
+ top:35.8%;
+ width:31%;
+ height:7%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ background:linear-gradient(110deg,#001b65,#00114a);
+ color:#fff000;
+ font-size:clamp(14px,4.5vw,29px);
+ font-weight:900;
+ text-shadow:0 0 9px #ffe600;
+ white-space:nowrap;
+}
+
+.live-balance{left:18%}
+
+.live-total{
+ left:68%;
+ background:linear-gradient(110deg,#00400b,#002d08);
+}
+
+/* Admin button */
+
+.admin-link{
+ display:none;
+ position:absolute;
+ z-index:5;
+ top:77.5%;
+ left:3%;
+ width:94%;
+ height:8.5%;
+ border-radius:25px;
+}
+
+/* Bottom navigation */
 
 .bottom-nav{
- position:fixed;
- z-index:1000;
- left:50%;
- bottom:0;
- transform:translateX(-50%);
- width:100%;
- max-width:750px;
- padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+ position:absolute;
+ z-index:10;
+ left:2%;
+ bottom:2%;
+ width:96%;
+ height:10%;
  display:grid;
  grid-template-columns:repeat(5,minmax(0,1fr));
- background:rgba(13,0,28,.97);
- border:2px solid #a020ff;
- border-bottom:0;
- border-radius:22px 22px 0 0;
- box-shadow:0 0 22px #a020ff77;
- backdrop-filter:blur(15px);
+ border:2px solid #d000ff;
+ border-radius:22px;
+ background:rgba(12,0,29,.97);
+ box-shadow:0 0 20px #c000ff;
+ overflow:hidden;
+}
+
+.bottom-nav.six{
+ grid-template-columns:repeat(6,minmax(0,1fr));
 }
 
 .nav-item{
- min-width:0;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
  gap:5px;
- padding:7px 2px;
- border-right:1px solid #8b27c9;
- color:#f3e8ff;
+ min-width:0;
+ color:#f4e8ff;
+ text-decoration:none;
+ border-right:1px solid #a52bff;
  text-align:center;
 }
 
 .nav-item:last-child{border-right:0}
 
 .nav-icon{
- font-size:clamp(21px,6vw,30px);
+ font-size:clamp(16px,4.5vw,27px);
 }
 
 .nav-label{
- font-size:clamp(9px,2.7vw,13px);
+ font-size:clamp(7px,2.1vw,13px);
  font-weight:bold;
- line-height:1.35;
+ line-height:1.2;
+ overflow-wrap:anywhere;
 }
 
 .nav-item.active{
  color:#ffe500;
- text-shadow:0 0 12px #facc15;
+ text-shadow:0 0 10px #ffe500;
 }
 
-.nav-item.active .nav-icon{
- filter:drop-shadow(0 0 8px #facc15);
+/* Responsive */
+
+@media(min-width:500px){
+ body{padding-top:20px}
 }
 
-@media(min-width:600px){
- .app{padding:18px}
- .about{padding:35px 30px}
- .bottom-nav{padding-left:15px;padding-right:15px}
-}
-
-@media(max-width:360px){
- .app{padding:8px}
- .profile{width:43px;height:43px}
- .money-card{padding:13px 8px}
- .nav-label{font-size:9px}
- .language button{padding:6px 8px}
-}
 </style>
 </head>
 
 <body>
 
-<div class="app">
+<main class="dashboard" id="dashboard">
 
-<!-- HEADER -->
+ <img class="design-image" id="designImage"
+      src="dashboard-member.png" alt="MH Dashboard">
 
-<header class="header">
+ <!-- Real Firebase profile photo -->
+ <img class="live-photo" id="profilePhoto" alt="Member Profile">
 
- <div class="brand">
-  <div class="logo">👑 MH</div>
-  <div>
-   <div class="brand-name">
-    MH Modern<br><span>Earning Platform</span>
-   </div>
-   <div class="tagline">EARN MORE • GROW MORE</div>
-  </div>
+ <!-- Language buttons -->
+ <div class="language">
+  <button id="bnButton" class="active" type="button">বাংলা</button>
+  <button id="enButton" type="button">English</button>
  </div>
 
- <div class="header-right">
+ <!-- Real member name -->
+ <div class="live-name" id="memberName">স্বাগতম, Member</div>
 
-  <img class="profile" id="headerPhoto" alt="Profile">
+ <!-- Real account status -->
+ <div class="live-status" id="memberStatus">অ্যাকাউন্ট: যাচাই হচ্ছে</div>
 
-  <div class="language">
-   <button id="bnButton" class="active" type="button">বাংলা</button>
-   <button id="enButton" type="button">English</button>
-  </div>
+ <!-- Real Firebase balance -->
+ <div class="live-balance" id="balance">৳0.00</div>
+ <div class="live-total" id="totalEarning">৳0.00</div>
 
- </div>
+ <!-- Admin only clickable area -->
+ <a class="admin-link" id="adminLink"
+    href="admin.html" aria-label="Admin Panel"></a>
 
-</header>
+ <!-- Navigation generated by JavaScript -->
+ <nav class="bottom-nav" id="bottomNav"></nav>
 
-<!-- WELCOME -->
-
-<section class="welcome">
- <div class="welcome-row">
-  <h2 id="welcomeName">স্বাগতম, মেম্বার</h2>
-  <div class="status" id="accountStatus">Checking...</div>
- </div>
-</section>
-
-<!-- BALANCE -->
-
-<section class="money-grid">
-
- <div class="money-card">
-  <div class="money-label" data-bn="👛 আপনার ব্যালেন্স" data-en="👛 Your Balance">
-   👛 আপনার ব্যালেন্স
-  </div>
-  <strong class="money-value" id="balance">৳0.00</strong>
- </div>
-
- <div class="money-card earning">
-  <div class="money-label" data-bn="🏆 মোট ইনকাম" data-en="🏆 Total Earning">
-   🏆 মোট ইনকাম
-  </div>
-  <strong class="money-value" id="totalEarning">৳0.00</strong>
- </div>
-
-</section>
-
-<!-- ABOUT MH -->
-
-<section class="about">
-
- <h2 id="aboutTitle">⭐ About MH ⭐</h2>
-
- <div class="about-logo">👑 MH</div>
-
- <p id="aboutText">
-  <strong>MH Modern Earning Platform</strong>
-  হলো একটি আধুনিক অনলাইন আয়ের প্ল্যাটফর্ম,
-  যেখানে সদস্যরা বিভিন্ন কার্যক্রমের মাধ্যমে
-  আয়ের সুযোগ পাবেন।
-
-  আমাদের লক্ষ্য হলো সদস্যদের জন্য একটি
-  সহজ, সুন্দর ও নির্ভরযোগ্য প্ল্যাটফর্ম তৈরি করা,
-  যেখানে সবাই নিজের দক্ষতা ও পরিশ্রমের মাধ্যমে
-  সামনে এগিয়ে যেতে পারবেন।
- </p>
-
- <div class="about-slogan" id="aboutSlogan">
-  ⭐ স্মার্টভাবে কাজ করুন, এগিয়ে চলুন ⭐
- </div>
-
-</section>
-
-<!-- ADMIN PANEL: ADMIN ONLY -->
-
-<section class="admin-panel" id="adminPanel">
-
- <div class="admin-left">
-  <div class="admin-icon">👑</div>
-  <div>
-   <div class="admin-title" id="adminTitle">Admin Panel</div>
-   <div class="admin-sub" id="adminSub">শুধুমাত্র অ্যাডমিনের জন্য</div>
-  </div>
- </div>
-
- <a href="admin.html" class="admin-arrow" aria-label="Open Admin Panel">➜</a>
-
-</section>
-
-<footer class="footer">
- © 2026 MH Modern Earning Platform
- <br>
- Earn More • Grow More ❤️
-</footer>
-
-</div>
-
-<!-- BOTTOM NAVIGATION: ONLY FIVE ITEMS -->
-
-<nav class="bottom-nav">
-
- <a class="nav-item active" href="dashboard.html">
-  <span class="nav-icon">🏠</span>
-  <span class="nav-label" data-bn="ড্যাশবোর্ড" data-en="Dashboard">ড্যাশবোর্ড</span>
- </a>
-
- <a class="nav-item" href="tasks.html">
-  <span class="nav-icon">📋</span>
-  <span class="nav-label" data-bn="টাস্কস" data-en="Tasks">টাস্কস</span>
- </a>
-
- <a class="nav-item" href="withdraw.html">
-  <span class="nav-icon">👛</span>
-  <span class="nav-label" data-bn="উত্তোলন" data-en="Withdraw">উত্তোলন</span>
- </a>
-
- <a class="nav-item" href="referral.html">
-  <span class="nav-icon">👥</span>
-  <span class="nav-label" data-bn="রেফার" data-en="Refer">রেফার</span>
- </a>
-
- <a class="nav-item" href="profile.html">
-  <span class="nav-icon">👤</span>
-  <span class="nav-label" data-bn="একাউন্ট" data-en="Account">একাউন্ট</span>
- </a>
-
-</nav>
+</main>
 
 <script type="module">
 
@@ -560,63 +296,100 @@ const db=getFirestore(app);
 
 const $=id=>document.getElementById(id);
 
-let currentLanguage="bn";
-let memberName="Member";
+let language="bn";
+let isAdmin=false;
+let memberData=null;
 
-const money=value=>{
- const n=Number(value);
- return "৳"+(Number.isFinite(n)?n:0).toLocaleString("en-BD",{
+const fallbackPhoto=
+ "data:image/svg+xml,"+
+ encodeURIComponent(
+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#260044"/><circle cx="50" cy="36" r="20" fill="#d8b4fe"/><path d="M10 100c3-28 18-40 40-40s37 12 40 40" fill="#d8b4fe"/></svg>'
+ );
+
+function money(value){
+ const amount=Number(value);
+ return "৳"+(Number.isFinite(amount)?amount:0).toLocaleString("en-BD",{
   minimumFractionDigits:2,
   maximumFractionDigits:2
  });
-};
+}
 
-const photoFallback="data:image/svg+xml,"+encodeURIComponent(
- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#35105e"/><circle cx="50" cy="36" r="20" fill="#c4b5fd"/><path d="M12 100c2-27 17-39 38-39s36 12 38 39" fill="#c4b5fd"/></svg>'
-);
+function getName(){
+ if(!memberData)return "Member";
 
-/* LANGUAGE SWITCH */
+ return memberData.name||
+        memberData.fullName||
+        memberData.displayName||
+        "Member";
+}
+
+/* Navigation */
+
+function renderNavigation(){
+
+ const adminItems=[
+  {icon:"🏠",bn:"ড্যাশবোর্ড",en:"Dashboard",url:"dashboard.html"},
+  {icon:"📋",bn:"টাস্কস",en:"Tasks",url:"tasks.html"},
+  {icon:"👛",bn:"উত্তোলন",en:"Withdraw",url:"withdraw.html"},
+  {icon:"👥",bn:"রেফার",en:"Refer",url:"referral.html"},
+  {icon:"👤",bn:"একাউন্ট",en:"Account",url:"profile.html"}
+ ];
+
+ const memberItems=[
+  {icon:"🏠",bn:"ড্যাশবোর্ড",en:"Dashboard",url:"dashboard.html"},
+  {icon:"📋",bn:"টাস্কস",en:"Tasks",url:"tasks.html"},
+  {icon:"👛",bn:"উত্তোলন",en:"Withdraw",url:"withdraw.html"},
+  {icon:"👥",bn:"রেফার",en:"Refer",url:"referral.html"},
+  {icon:"👤",bn:"প্রোফাইল",en:"Profile",url:"profile.html"},
+  {icon:"⚙️",bn:"একাউন্ট",en:"Account",url:"profile.html"}
+ ];
+
+ const items=isAdmin?adminItems:memberItems;
+
+ $("bottomNav").classList.toggle("six",!isAdmin);
+
+ $("bottomNav").innerHTML=items.map((item,index)=>`
+  <a class="nav-item ${index===0?"active":""}" href="${item.url}">
+   <span class="nav-icon">${item.icon}</span>
+   <span class="nav-label">${language==="bn"?item.bn:item.en}</span>
+  </a>
+ `).join("");
+
+}
+
+/* Language */
 
 function setLanguage(lang){
 
- currentLanguage=lang;
-
- document.documentElement.lang=lang;
+ language=lang;
 
  $("bnButton").classList.toggle("active",lang==="bn");
  $("enButton").classList.toggle("active",lang==="en");
 
- document.querySelectorAll("[data-bn]").forEach(el=>{
-  el.textContent=el.dataset[lang];
- });
+ if(memberData){
 
- $("welcomeName").textContent=
-  lang==="bn"
-   ?"স্বাগতম, "+memberName
-   :"Welcome, "+memberName;
+  $("memberName").textContent=
+   lang==="bn"
+    ?"স্বাগতম, "+getName()
+    :"Welcome, "+getName();
 
- $("aboutTitle").textContent=
-  lang==="bn"?"⭐ About MH ⭐":"⭐ About MH ⭐";
+  const status=String(memberData.status||"inactive").toLowerCase();
 
- $("aboutText").innerHTML=
-  lang==="bn"
-  ?'<strong>MH Modern Earning Platform</strong> হলো একটি আধুনিক অনলাইন আয়ের প্ল্যাটফর্ম, যেখানে সদস্যরা বিভিন্ন কার্যক্রমের মাধ্যমে আয়ের সুযোগ পাবেন।<br><br>আমাদের লক্ষ্য হলো সদস্যদের জন্য একটি সহজ, সুন্দর ও নির্ভরযোগ্য প্ল্যাটফর্ম তৈরি করা, যেখানে সবাই নিজের দক্ষতা ও পরিশ্রমের মাধ্যমে সামনে এগিয়ে যেতে পারবেন।'
-  :'<strong>MH Modern Earning Platform</strong> is a modern online earning platform where members can get opportunities to earn through different activities.<br><br>Our goal is to build a simple, user-friendly and reliable platform where everyone can move forward through their skills and hard work.';
+  $("memberStatus").textContent=
+   lang==="bn"
+    ?"অ্যাকাউন্ট: "+(status==="active"?"সক্রিয়":"নিষ্ক্রিয়")
+    :"Account: "+(status==="active"?"Active":"Inactive");
 
- $("aboutSlogan").textContent=
-  lang==="bn"
-   ?"⭐ স্মার্টভাবে কাজ করুন, এগিয়ে চলুন ⭐"
-   :"⭐ Work Smart, Move Forward ⭐";
+ }
 
- $("adminSub").textContent=
-  lang==="bn"?"শুধুমাত্র অ্যাডমিনের জন্য":"Only for Admin";
+ renderNavigation();
 
 }
 
 $("bnButton").addEventListener("click",()=>setLanguage("bn"));
 $("enButton").addEventListener("click",()=>setLanguage("en"));
 
-/* FIREBASE MEMBER DATA */
+/* Firebase authentication and member data */
 
 onAuthStateChanged(auth,async user=>{
 
@@ -634,67 +407,50 @@ onAuthStateChanged(auth,async user=>{
    return;
   }
 
-  const u=userSnap.data();
+  memberData=userSnap.data();
 
-  /* MEMBER NAME */
+  const role=String(memberData.role||"").toLowerCase();
 
-  memberName=
-   u.displayName||
-   u.name||
-   u.fullName||
-   user.displayName||
-   "Member";
+  isAdmin=role==="admin";
 
-  setLanguage(currentLanguage);
+  /* Choose the correct dashboard image */
 
-  /* PROFILE PHOTO */
+  $("designImage").src=
+   isAdmin?"dashboard-admin.png":"dashboard-member.png";
 
-  const photo=
-   u.photoURL||
-   u.photoUrl||
-   u.profilePhoto||
-   u.profileImage||
-   user.photoURL||
-   photoFallback;
-
-  $("headerPhoto").src=photo;
-
-  $("headerPhoto").onerror=()=>{
-   $("headerPhoto").src=photoFallback;
+  $("designImage").onerror=()=>{
+   alert("Dashboard image not found. Check the image filename in GitHub.");
   };
 
-  /* ACCOUNT STATUS */
+  /* Real profile photo */
 
-  const status=String(u.status||"inactive").toLowerCase();
+  const photo=
+   memberData.photoURL||
+   memberData.photoUrl||
+   memberData.profilePhoto||
+   memberData.profileImage||
+   user.photoURL||
+   fallbackPhoto;
 
-  const statusElement=$("accountStatus");
+  $("profilePhoto").src=photo;
 
-  statusElement.textContent=
-   currentLanguage==="bn"
-    ?"অ্যাকাউন্ট: "+(status==="active"?"সক্রিয়":"নিষ্ক্রিয়")
-    :"Account: "+status.toUpperCase();
+  $("profilePhoto").onerror=()=>{
+   $("profilePhoto").src=fallbackPhoto;
+  };
 
-  if(status==="active"){
-   statusElement.classList.add("active");
-  }
+  /* Real balance and lifetime earning */
 
-  /* BALANCE */
-
-  $("balance").textContent=money(u.balance??0);
+  $("balance").textContent=money(memberData.balance??0);
 
   $("totalEarning").textContent=money(
-   u.totalEarning??u.totalEarned??0
+   memberData.totalEarning??memberData.totalEarned??0
   );
 
-  /* ADMIN VISIBILITY */
+  /* Admin panel only for admin */
 
-  const role=String(u.role||"").toLowerCase();
+  $("adminLink").style.display=isAdmin?"block":"none";
 
-  if(role==="admin"){
-   $("adminPanel").classList.add("show");
-  }else{
-   $("adminPanel").classList.remove("show");
-  }
+  setLanguage(language);
 
  }catch(error){
 
